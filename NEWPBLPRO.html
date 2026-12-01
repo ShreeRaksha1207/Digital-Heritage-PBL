@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Heritage Preservation and Cultural Information Portal - Coastal Karnataka</title>
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #faf7f2;
+    color: #2c221e;
+    line-height: 1.85;
+}
+
+/* TOP HEADER */
+header {
+    background: linear-gradient(135deg, #2b3a4a, #1a242f);
+    color: #f4e8c1;
+    text-align: center;
+    padding: 35px 20px;
+    border-bottom: 4px solid #6b8e9f;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: 1.2px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+}
+
+header p.tagline {
+    margin: 10px 0 0 0;
+    font-size: 17px;
+    color: #aed0e0;
+    font-style: italic;
+}
+
+header p.quote-banner {
+    margin: 15px auto 0 auto;
+    max-width: 900px;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    border-left: 4px solid #6b8e9f;
+    color: #e2f1f8;
+    font-size: 15px;
+}
+
+/* NAVIGATION IN A SINGLE HORIZONTAL ROW */
+nav {
+    background: #1e2832;
+    padding: 12px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #6b8e9f;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+.nav-btn {
+    background: linear-gradient(180deg, #3a4d5f, #283644);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 24px;
+    margin: 0 8px;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 22px;
+    white-space: nowrap;
+    border: 1px solid #526d82;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: linear-gradient(180deg, #6b8e9f, #3a4d5f);
+    color: #ffffff;
+    border-color: #aed0e0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(107, 142, 159, 0.4);
+}
+
+/* ATTRACTIVE BUTTON DESIGN */
+.action-btn {
+    background: linear-gradient(135deg, #2c5e7a, #1b3b4d);
+    color: #ffffff;
+    border: 1px solid #5294b8;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 15px 0;
+    display: inline-block;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(44, 94, 122, 0.3);
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background: linear-gradient(135deg, #3a799d, #2c5e7a);
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(58, 121, 157, 0.45);
+}
+
+.official-link-btn {
+    background: linear-gradient(135deg, #1f4e5b, #0d2830);
+    color: #ffffff;
+    border: 1px solid #489fb5;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.official-link-btn:hover {
+    background: linear-gradient(135deg, #2b6c7e, #1f4e5b);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(72, 159, 181, 0.4);
+}
+
+/* WELCOME SCREEN WITH 8 COLORFUL AESTHETIC BACKGROUND SLIDES */
+#welcome {
+    min-height: 90vh;
+    position: relative;
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.bg-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.bg-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: slideAnimation 64s infinite;
+}
+
+/* 8 COLORFUL AESTHETIC BACKGROUND IMAGES */
+.bg-slide:nth-child(1) { background-image: linear-gradient(rgba(20, 30, 40, 0.7), rgba(20, 30, 40, 0.7)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJNWhSKbrwNVO5SNnqeYS1LmdwwyOFWnOKXcuNkgnGBw&s=10'); animation-delay: 0s; }
+.bg-slide:nth-child(2) { background-image: linear-gradient(rgba(20, 30, 40, 0.7), rgba(20, 30, 40, 0.7)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPhKXjofxh5Y392U3CAlyp3j81P3NTEUdfV0jGDA4Y1g&s=10'); animation-delay: 8s; }
+.bg-slide:nth-child(3) { background-image: linear-gradient(rgba(20, 30, 40, 0.7), rgba(20, 30, 40, 0.7)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdCpa_9Ifz79otdBrynLgQ5Lp82XR9z5BQ5Y27l5Fikw&s=10'); animation-delay: 16s; }
+.bg-slide:nth-child(4) { background-image: linear-gradient(rgba(20, 30, 40, 0.7), rgba(20, 30, 40, 0.7)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1zZX5L38pNzWnxf00eCQiSXVDv9vPT3_XQpss1_WmzQ&s=10'); animation-delay: 24s; }
+.bg-slide:nth-child(5) { background-image: linear-gradient(rgba(20, 30, 40, 0.7), rgba(20, 30, 40, 0.7)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJr-5fi3PR6cdHzoLxA06PAHcwUk6XxSKZhh_2HVFvEA&s=10'); animation-delay: 32s; }
+.bg-slide:nth-child(6) { background-image: linear-gradient(rgba(20, 30, 40, 0.7), rgba(20, 30, 40, 0.7)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTawCTLujkNKSsYyAlRgPk4zXDs82GGjASj_qR7JHMQgQ&s=10'); animation-delay: 40s; }
+.bg-slide:nth-child(7) { background-image: linear-gradient(rgba(20, 30, 40, 0.7), rgba(20, 30, 40, 0.7)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSL3VohM6cuE8evHBt9hetNUaO8BTaDAOw6YdC-Qu0gnA&s=10'); animation-delay: 48s; }
+.bg-slide:nth-child(8) { background-image: linear-gradient(rgba(20, 30, 40, 0.7), rgba(20, 30, 40, 0.7)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP0UkRJUj2yVxFVARH0Bm_SPDSVoahHBFts98UypvCcw&s=10'); animation-delay: 56s; }
+
+@keyframes slideAnimation {
+    0% { opacity: 0; transform: scale(1); }
+    4% { opacity: 1; }
+    14% { opacity: 1; transform: scale(1.06); }
+    18% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+#welcome h2 {
+    font-size: 44px;
+    color: #e2f1f8;
+    text-shadow: 2px 3px 8px rgba(0,0,0,0.9);
+}
+
+#welcome p {
+    max-width: 820px;
+    margin: 18px auto;
+    font-size: 19px;
+    text-shadow: 1px 2px 6px rgba(0,0,0,0.9);
+}
+
+#main-site {
+    display: none;
+}
+
+section {
+    padding: 50px 9%;
+}
+
+.section-title {
+    text-align: center;
+    color: #1b3b4d;
+    font-size: 32px;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #2c5e7a, transparent);
+}
+
+.intro {
+    max-width: 980px;
+    margin: auto;
+    text-align: center;
+    font-size: 18px;
+}
+
+.temple-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 35px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid #d3e1e8;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #5294b8;
+}
+
+.card h3 {
+    color: #1b3b4d;
+    margin: 18px 0 12px 0;
+    font-size: 23px;
+}
+
+.details {
+    display: none;
+    background: #ffffff;
+    border: 2px solid #5294b8;
+    border-radius: 16px;
+    padding: 35px;
+    margin-top: 35px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.details h3 {
+    color: #1b3b4d;
+    border-bottom: 2px dashed #5294b8;
+    padding-bottom: 10px;
+    margin-top: 40px;
+    font-size: 26px;
+}
+
+.details h4 {
+    color: #2c5e7a;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.details img {
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 3px solid #2c5e7a;
+    display: block;
+    margin: 30px auto;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.festival-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.festival-card {
+    background: #f4f8fa;
+    border: 1px solid #c2d7e3;
+    border-left: 5px solid #2c5e7a;
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.festival-card h4 {
+    margin-top: 0;
+    color: #1b3b4d;
+    font-size: 20px;
+    border-bottom: 1px solid #d3e1e8;
+    padding-bottom: 8px;
+}
+
+.info-box {
+    background: #ebf4f8;
+    padding: 22px;
+    border-left: 6px solid #2c5e7a;
+    border-radius: 8px;
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.timetable-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+}
+
+.timetable-table th, .timetable-table td {
+    border: 1px solid #c2d7e3;
+    padding: 14px 18px;
+    text-align: left;
+}
+
+.timetable-table th {
+    background: linear-gradient(180deg, #2c5e7a, #1b3b4d);
+    color: #ffffff;
+}
+
+.timetable-table tr:nth-child(even) {
+    background: #f4f8fa;
+}
+
+.feedback-container {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    border: 2px solid #5294b8;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: #1b3b4d;
+    margin-bottom: 8px;
+}
+
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #94b9ce;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fafcfd;
+}
+
+.form-group textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+#feedback-success {
+    display: none;
+    background: #d4edda;
+    color: #155724;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+a {
+    color: #2c5e7a;
+    font-weight: bold;
+}
+
+footer {
+    background: linear-gradient(135deg, #1e2832, #10171e);
+    color: #e2f1f8;
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 4px solid #6b8e9f;
+}
+
+footer p.closing-msg {
+    max-width: 700px;
+    margin: 15px auto 0 auto;
+    color: #aed0e0;
+    font-size: 15px;
+}
+
+@media (max-width: 768px) {
+    header h1 { font-size: 24px; }
+    #welcome h2 { font-size: 30px; }
+    section { padding: 30px 4%; }
+    .details img { height: 260px; }
+    .nav-btn { padding: 8px 14px; font-size: 13px; margin: 0 4px; }
+}
+
+/* CULTURE IMAGE STRIP - scoped only to Living Culture section */
+#culture .culture-gallery { position: relative; overflow: hidden; margin: 22px 0 30px; padding: 8px 0 14px; }
+#culture .culture-gallery-track { display: flex; width: max-content; gap: 18px; animation: cultureSlide 42s linear infinite; }
+#culture .culture-gallery:hover .culture-gallery-track { animation-play-state: paused; }
+#culture .culture-image-card { flex: 0 0 245px; width: 245px; padding: 0; border: 0; border-radius: 13px; overflow: hidden; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.16); cursor: pointer; color: #2c221e; text-align: left; transition: transform .25s ease, box-shadow .25s ease; }
+#culture .culture-image-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,.22); }
+#culture .culture-image-card img { display: block; width: 100%; height: 150px; object-fit: cover; }
+#culture .culture-image-card span { display: block; padding: 10px 12px; font-weight: 700; font-size: 14px; line-height: 1.4; }
+@keyframes cultureSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+#culture .culture-description-popup { display: none; position: fixed; z-index: 9999; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(360px, calc(100vw - 32px)); max-height: 55vh; overflow-y: auto; padding: 18px 20px; border-radius: 13px; background: #fffdf8; color: #2c221e; box-shadow: 0 10px 35px rgba(0,0,0,.32); border: 1px solid #d8c8a8; line-height: 1.6; }
+#culture .culture-description-popup h3 { margin: 0 28px 8px 0; font-size: 18px; color: #704b25; }
+#culture .culture-description-popup p { margin: 0; font-size: 14px; }
+#culture .culture-popup-close { position: absolute; top: 7px; right: 10px; border: 0; background: transparent; color: #5b4630; font-size: 24px; cursor: pointer; line-height: 1; }
+@media (prefers-reduced-motion: reduce) { #culture .culture-gallery-track { animation: none; } }
+@media (max-width: 600px) { #culture .culture-image-card { flex-basis: 205px; width: 205px; } #culture .culture-image-card img { height: 125px; } }
+
+</style>
+</head>
+<body>
+
+<!-- WELCOME SCREEN WITH 8 COLORFUL AESTHETIC SLIDES -->
+<div id="welcome">
+    <div class="bg-slideshow">
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+    </div>
+    <h2>Welcome to Coastal Karnataka's Heritage Portal</h2>
+    <p>
+        Explore the profound historical legacy, ancient architectural marvels, sacred sub-deity traditions, traditional festivities, and spiritual sanctuaries preserved across coastal Karnataka (<em>Tulunadu</em>).
+    </p>
+    <p>
+        Dedicated to safeguarding centuries-old indigenous folk traditions, Vedic heritage, and cultural landmarks for future generations.
+    </p>
+    <button type="button" class="action-btn" onclick="exploreHeritage()">
+        Explore Our Heritage Portal
+    </button>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="main-site">
+    <header>
+        <h1>Digital Heritage Preservation and Cultural Information Portal</h1>
+        <p class="tagline">Preserving Our History, Culture and Traditions</p>
+        <p class="quote-banner">
+            "Kannada Samskruthi: Preserving ancient sanctuary wisdom, living folk traditions, and sacred architecture across generations."
+        </p>
+    </header>
+
+    <!-- NAVIGATION IN SINGLE HORIZONTAL ROW -->
+    <nav>
+        <a href="#home" class="nav-btn">Home</a>
+        <a href="#temples" class="nav-btn">Temples & Landmarks</a>
+        <a href="#culture" class="nav-btn">Culture</a>
+        <a href="#feedback" class="nav-btn">Feedback</a>
+        <a href="#about" class="nav-btn">About</a>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <h2 class="section-title">Welcome to Karnataka's Heritage</h2>
+        <p class="intro">
+            Karnataka is world-famous for its ancient temples, religious traditions, monumental architecture, Jain basadis, and living cultural heritage. Shrines and landmarks in coastal Karnataka (<em>Tulunadu</em>) serve as major centers of spiritual worship, architectural innovation, community governance, traditional performing arts, and seasonal festivals. This digital portal provides exhaustive, authentic historical, architectural, sub-deity, and festival information for all 6 prominent shrines and historic landmarks in the region.
+        </p>
+    </section>
+
+    <!-- TEMPLES & LANDMARKS SECTION -->
+    <section id="temples">
+        <h2 class="section-title">Explore Our Temples & Landmarks</h2>
+        <div class="temple-cards">
+
+            <!-- CARD 1: MAHALINGESHWARA -->
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRMi34b-Hx5NrWFFJ4pfrBOQn9F4Deg6uw_bzFVtycxA&s=10" alt="Sri Mahalingeshwara Temple Puttur">
+                <h3>Mahatobhara Sri Mahalingeshwara Temple, Puttur</h3>
+                <p>
+                    An ancient 12th-century Shiva temple famous for its three-tiered gabled Kerala architecture, Pearl Pond Kalyani, divine-folk court traditions (Ullalti Nade), and grand annual chariot festival and fireworks display.
+                </p>
+                <button type="button" class="action-btn" onclick="viewMore('puttur-details')">
+                    Explore Details
+                </button>
+            </div>
+
+            <!-- CARD 2: HANUMAGIRI -->
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCyfRvzVKbu_Keg27Q_2hWwsbW9I3-9PtoK9CmGcu_Ig&s=10" alt="Hanumagiri Temple Ishwaramangala">
+                <h3>Shree Kodandarama Panchamukhi Anjaneya Temple (Hanumagiri)</h3>
+                <p>
+                    A serene hilltop spiritual sanctuary and national memorial in Ishwaramangala near Puttur, celebrated for its Ramayana theme, 11-foot monolithic Panchamukhi Hanuman, Ramagiri shrine, and Amaragiri Bharat Mata Temple.
+                </p>
+                <button type="button" class="action-btn" onclick="viewMore('hanumagiri-details')">
+                    Explore Details
+                </button>
+            </div>
+
+            <!-- CARD 3: BIRUMALE GUDDE -->
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6dBUqa85Gsj7dVKTscDkHFTLOFxlZpTZ2TwOQUNPsHfc4A8uEJjChpFY&s=10" alt="Birumale Gudde Puttur">
+                <h3>Birumale Gudde (Beeramale Betta), Puttur</h3>
+                <p>
+                    Puttur's highest scenic crown rising nearly 1,000 feet above sea level, featuring the historic Gandhi Mantapa open-air amphitheater, Sri Vishwakarma Temple, and the Saalumarada Thimmakka Vrukshodyana biodiversity park.
+                </p>
+                <button type="button" class="action-btn" onclick="viewMore('birumale-details')">
+                    Explore Details
+                </button>
+            </div>
+
+            <!-- CARD 4: NAVILU BASADI -->
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwv8zvZfYVYViH0By-mz0lhFKvA4Y-VbET1EdxK7HE5Q&s=10" alt="Navilu Basadi Temple Vittal Puttur">
+                <h3>Navilu Basadi (Peacock Temple), Vittal / Puttur</h3>
+                <p>
+                    An 800-year-old Digambara Jain heritage sanctuary dedicated to Bhagwan Chandranatha Swamy, surrounded by serene riverine groves inhabited by wild peacocks, Vijayanagara-influenced carvings, and Goddess Padmavati shrines.
+                </p>
+                <button type="button" class="action-btn" onclick="viewMore('navilubasadi-details')">
+                    Explore Details
+                </button>
+            </div>
+
+            <!-- CARD 5: BENDRU TEERTHA -->
+            <div class="card">
+                <img src="https://images.nativeplanet.com/img/2017/06/21-1498023270-9-.jpg" alt="Bendru Teertha Hot Water Spring">
+                <h3>Bendru Teertha (Natural Hot Water Spring), Irde / Puttur</h3>
+                <p>
+                    South India's sole natural geothermal hot water spring situated along the Seere Hole river in Irde village, celebrated for sulphur-rich therapeutic mineral waters (37°C–42°C) and Teertha Amavasya traditions.
+                </p>
+                <button type="button" class="action-btn" onclick="viewMore('bendruteertha-details')">
+                    Explore Details
+                </button>
+            </div>
+
+            <!-- CARD 6: SHIVARAMA KARANTH BALAVANA -->
+            <div class="card">
+                <img src="https://visitputturcity.github.io/tourism/Images/baalawana_park.jpg" alt="Dr. K. Shivarama Karanth Balavana Puttur">
+                <h3>Dr. K. Shivarama Karanth Balavana, Parladka, Puttur</h3>
+                <p>
+                    A sprawling 6-acre literary, cultural, and children's educational memorial established around the 44-year residence of Jnanpith Awardee Dr. K. Shivarama Karanth, featuring his museum house and the grand Rangamandir amphitheater.
+                </p>
+                <button type="button" class="action-btn" onclick="viewMore('balavana-details')">
+                    Explore Details
+                </button>
+            </div>
+
+        </div>
+
+        <!-- DETAILED SECTION 1: MAHALINGESHWARA -->
+        <div class="details" id="puttur-details">
+            <h2 class="section-title">Mahatobhara Sri Mahalingeshwara Temple, Puttur</h2>
+            <p>This temple is an important point of reference for understanding the religious life of Puttur. Its sacred spaces, worship practices, annual celebrations, and connection with the surrounding town make it more than an architectural structure: it is also a place where devotion and community memory meet.</p>
+
+            <h3>1. History of the Temple & Sacred Lore</h3>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeZ2V6ps06JW7RNjBid2SFF69SI-eIS4m8YZ5cldjFPg&s=10" alt="History of Sri Mahalingeshwara Temple">
+            <p>
+                Dating back to the 12th century AD, the Mahatobhara Sri Mahalingeshwara Temple stands as the monumental spiritual, cultural, and administrative heart of Puttur town in Dakshina Kannada district. Built during the late medieval period under the historical administrative sphere of regional dynasties such as the Alupas, Banga rulers, and local Guthu chieftains, the temple has served for centuries as a vital nexus for spiritual discourse, community cohesion, and traditional governance. Its evolution spans successive periods of royal patronage, architectural expansion, and meticulous ritual preservation, reflecting the deep-rooted socio-cultural fabric of coastal Karnataka (<em>Tulunadu</em>)[cite: 6].
+            </p>
+            <p>
+                According to revered local legend and traditional temple accounts, the inception of the shrine is intimately connected with learned Shaiva ascetics journeying through southern India carrying a sacred Shiva Lingam originating from Kashi (Varanasi). Oral traditions recount that devout sages carrying the divine icon arrived in this densely forested region and placed the holy emblem down for their evening ablutions, after which it became firmly and miraculously rooted as a <em>Swayambhu</em> (self-manifested) Lingam into the ancient bedrock. Another cherished legend links the name "Puttur" to <em>Muttu</em> (pearls), recounting that pearls were miraculously generated in the sacred temple tank (<em>Muttu Kere</em> or Pearl Pond) located directly in front of the shrine[cite: 6].
+            </p>
+            <p>
+                Throughout the medieval era, the temple courtyard operated as an authoritative civic and spiritual tribunal (<em>Nyaya Peetha</em>). Disputes among agrarian households, village boundaries, and guild agreements were resolved before the temple flagstaff (<em>Dwajastambha</em>), where solemn oaths taken in the presence of Lord Mahalingeshwara carried indisputable moral and legal weight across the entire Puttur Seeme[cite: 6].
+            </p>
+
+            <h3>2. Comprehensive Main Deity Information & Agamic Theology</h3>
+            <p>
+                The presiding deity of the sanctum sanctorum is Lord Shiva, worshipped in his sublime, transcendent form as <strong>Mahatobhara Sri Mahalingeshwara</strong>. The honorific title <em>"Mahatobhara"</em> is reserved in Tulunadu exclusively for major, historically sovereign temples possessing vast land endowments, complex daily Agamic rituals, and regional spiritual jurisdiction. Enshrined as a self-manifested (<em>Swayambhu</em>) Lingam, the sacred stone emblem exudes immense cosmic energy and divine tranquility. Devotees gather from around the world to seek spiritual liberation (<em>Moksha</em>), internal purity, relief from physical ailments, and ultimate wisdom[cite: 6].
+            </p>
+            <p>
+                The sacred sanctuary surrounding the Lingam is constructed following ancient Vedic tenets of spatial geometry and energetic resonance. The sanctum walls are lined with sacred copper sheets inscribed with mystic yantras, amplifying the spiritual vibration of the daily invocations. The divine presence here is experienced not merely as an icon, but as an infinite cosmic pillar connecting the earthly realm to higher planes of spiritual consciousness[cite: 6].
+            </p>
+            <p>
+                Daily worship follows strict <em>Tantra Samucchaya</em> and Shaiva Agamic traditions handed down through generations of Vedic priests (<em>Tantris</em> and <em>Archakas</em>), incorporating continuous <em>Rudrabhisheka</em>, <em>Bilvarchana</em>, <em>Ksheerabhisheka</em>, and <em>Maha Mangalarathi</em> to maintain cosmic equilibrium and invoke supreme grace upon all seekers[cite: 6].
+            </p>
+
+            <h3>3. Complete Architectural Blueprint & Environmental Engineering</h3>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCDivcFWMcYKlQBdcCGhIUt472EjTLKrzxcmQYbhJuuA&s=10" alt="Architecture of Sri Mahalingeshwara Temple">
+            <p>
+                The Mahatobhara Sri Mahalingeshwara Temple complex features a classic three-tiered Gabled Kerala-Tulunadu Architecture Style structure, showcasing the distinctive timber-and-stone building traditions native to the coastal belt of southwestern India. The defining characteristic of this architectural masterpiece is its multi-tiered sloping roofs clad with durable terracotta red clay tiles and copper sheets over the inner sanctum (<em>Garbhagriha</em>), designed specifically to tackle the torrential downpours of the Western Ghats monsoon season[cite: 6].
+            </p>
+            <p>
+                The sacred layout incorporates spacious circumambulatory pathways (<em>Pradakshina Patha</em>) carved out of high-grade granite, surrounded by intricately carved wooden pillars (<em>Tuluva</em> woodwork) depicting Puranic narratives, celestial musicians, and floral motifs. The towering brass-plated <em>Dwajastambha</em> (flagstaff) stands majestically before the inner pavilion (<em>Namaskara Mantapa</em>), aligned precisely with the sanctum axis so that natural morning sunlight illuminates the golden altar during equinox transitions[cite: 6].
+            </p>
+            <p>
+                The primary base walls, outer compound precincts, and inner sanctum foundations are built using precision-cut laterite blocks (<em>Jambigallu</em>) reinforced with granite. Laterite stone is porous, highly breathable, and chemically hardens upon exposure to air, providing extreme resistance against heavy moisture, humidity, and tropical weathering. Directly facing the eastern gateway lies the expansive stepped stone tank (<em>Muttu Kere</em>), engineered to harvest monsoon runoff and recharge the groundwater aquifer of Puttur town[cite: 6].
+            </p>
+
+            <h3>4. Exhaustive Sub-Deities & Parivara Devathas Information</h3>
+            <p>
+                The spiritual ecosystem of the Mahatobhara Sri Mahalingeshwara Temple extends far beyond the main sanctum sanctorum through a meticulously organized pantheon of sub-deities (<em>Parivara Devathas</em>) and regional guardian spirits (<em>Daivas</em>). Positioned strictly in accordance with classical <em>Tantra Samucchaya</em> and <em>Vaastu Shastra</em> guidelines, each sub-shrine fulfills a vital metaphysical and social role within the temple's daily operational and festival calendar[cite: 6]:
+            </p>
+            <ul>
+                <li><strong>Lord Maha Ganapathy:</strong> Enshrined in the south-west corner (<em>Nairrutya Kona</em>) as the supreme remover of obstacles (<em>Vighnaharta</em>) and foundational protector of cosmic order. Agamic tradition mandates that no ritual, daily ablution, or annual car festival can commence without first offering <em>Prathama Pooja</em> (first worship) to Lord Ganapathy[cite: 6].</li>
+                <li><strong>Lord Subramanya & Naga Bana:</strong> Located in the northern precinct under an ancient sacred tree grove, dedicated to serpent worship (<em>Nagaradhane</em>) and lineage protection. Worshipped as the divine commander (<em>Senani</em>) and celestial physician, invoking healing for skin afflictions and ancestral serpent curses[cite: 6].</li>
+                <li><strong>Goddess Parvati (Ammavaru):</strong> Positioned beside the main sanctum, embodying maternal energy (<em>Shakti</em>) where farmers historically offered their harvest thanksgiving (<em>Navee / Hosa Akki</em>) to invoke soil fertility and household protection[cite: 6].</li>
+                <li><strong>Kshetrapala & Rakteshwari:</strong> Fierce territorial guardian deities stationed along the outer perimeter boundary (<em>Bahya Prakara</em>) to safeguard the sacred grounds from malevolent energies and ensure moral discipline across the community[cite: 6].</li>
+                <li><strong>Goddess Ullalti & Bheti Tradition:</strong> The regional <em>Gramadevathe</em> from Kiltadi/Balthila whose divine-folk court interacts with Lord Mahalingeshwara during the annual <em>Bheti</em> reunion ritual, symbolizing the harmonious fusion of Vedic hierarchy and indigenous Tulunadu folk governance[cite: 6].</li>
+            </ul>
+
+            <h3>5. Major Festivals Celebrated at Mahalingeshwara Temple</h3>
+            <p>
+                The annual festival calendar at Mahalingeshwara Temple is a magnificent display of divine devotion, folk arts, and grand community participation across ten sacred days and seasonal observances[cite: 6]:
+            </p>
+
+            <div class="festival-grid">
+                <div class="festival-card">
+                    <h4>A. Puttur Jathre (Annual Brahmarathotsava)</h4>
+                    <p>
+                        The primary 10-day grand festival featuring the massive wooden <em>Brahmaratha</em> chariot procession, drawing tens of thousands of devotees from across Tulunadu every April (<em>Mesha Masa</em>). The celebrations commence with sacred flag hoisting (<em>Dhwajarohana</em>), daily <em>Katte Poojas</em> across Puttur town, and culminate in the majestic pulling of the giant wooden chariot through decorated streets amidst resonant chants of <em>Hara Hara Mahadeva</em>[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>B. Puttur Bedi (Traditional Fireworks & Bheti)</h4>
+                    <p>
+                        The world-famous traditional fireworks display marking the thrilling climax of the annual car festival night following the sacred <em>Bheti</em> divine-folk encounter between Lord Mahalingeshwara and Goddess Ullalti. Thousands gather on the expansive temple paddy fields (<em>Devara Gadde</em>) to witness the night sky illuminate in vibrant colors through intricate indigenous gunpowder craftsmanship and roaring cascades of brilliant light[cite: 6].
+                    </p>
+                </div>
+                <div class="festival-card">
+                    <h4>C. Lakshadeepothsava (Festival of Thousand Lights)</h4>
+                    <p>
+                        Observed during the auspicious month of <em>Karthika</em>, thousands of devotional clay oil lamps (<em>Deepas</em>) illuminate every nook, cranny, wooden tier, and perimeter wall of the ancient stone temple complex. The warm golden glow reflecting off the granite cloisters and the sacred Pearl Pond (<em>Muttu Kere</em>) creates an ethereal, divine atmosphere symbolizing the triumph of spiritual wisdom over darkness[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>D. Maha Shivaratri All-Night Vigils & Rudrabhisheka</h4>
+                    <p>
+                        Observed with profound devotion through all-night continuous <em>Rudrabhisheka</em>, sacred Vedic chanting of the <em>Sri Rudram</em> and <em>Chamakam</em>, and four <em>Prahara</em> Agamic poojas dedicated to Lord Shiva. Devotees maintain an all-night spiritual vigil (<em>Jagarane</em>) accompanied by soulful classical bhajan recitals, Yakshagana Talamaddale, and scriptural discourses[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>E. Shravana Somavara & Maha Pradosha</h4>
+                    <p>
+                        Every Monday during the holy month of <em>Shravana</em> and bi-monthly <em>Pradosha</em> evenings feature elaborate <em>Bilva Patra Archana</em>, <em>Panchamrutha Abhisheka</em>, and golden palanquin processions (<em>Swarna Pallakki Utsava</em>) around the inner cloister accompanied by traditional <em>Nadaswaram</em> and <em>Chende</em> ensembles[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>F. Navaratri & Maha Ganapathy Chaturthi</h4>
+                    <p>
+                        Nine nights of sacred <em>Devi Mahatmya</em> parayana, <em>Chandika Homa</em>, and traditional cultural performances honor Goddess Parvati, while Ganesh Chaturthi features elaborate <em>Modaka</em> offerings, <em>Gana Homa</em>, and Vedic recitations at the southwest Ganapathy shrine[cite: 6].
+                    </p>
+                </div>
+            </div>
+
+            <h3>6. Visiting Hours & Daily Pooja Schedule</h3>
+            <table class="timetable-table">
+                <thead><tr><th>Time</th><th>Ritual / Pooja Description</th></tr></thead>
+                <tbody>
+                    <tr><td>5:30 AM</td><td>Usha Pooja & Morning Abhisheka (Free Darshan)</td></tr>
+                    <tr><td>9:00 AM</td><td>Kaala Sandhi Pooja & Archana</td></tr>
+                    <tr><td>12:00 PM</td><td>Mahapooja & Mangalarathi (Followed by Annaprasadam)</td></tr>
+                    <tr><td>Anytime</td><td>Rudrabhisheka (Vedic hydration bath with milk & honey)</td></tr>
+                    <tr><td>5:30 PM</td><td>Pradosha Pooja & Deeparadhana</td></tr>
+                    <tr><td>7:00 PM</td><td>Ratri Pooja & Bali Utsava</td></tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Address:</strong> Puttur, Dakshina Kannada, Karnataka - 574201 (Visiting Hours: 5:30 AM – 8:30 PM Daily)<br>
+                <strong>Google Maps:</strong> <a href="https://www.bing.com/alink/link?url=https%3a%2f%2fwww.putturtemple.org%2f&source=serp-local&h=EsMtWNa4Lp4%2bdgegMjIfR9KxXxqI5asGpU2ECh5F4hk%3d&p=lw_magsmlt&ig=4D4500A43EC849559D38F15A1D5E272D&ypid=YNBDA88CA8EFAAE2A0" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+
+            <div style="text-align: center; margin-top: 25px;">
+                <a href="https://itms.kar.nic.in/hrcehome/index_temple.php?tid=34" target="_blank" rel="noopener" class="official-link-btn">Visit Official Temple Portal</a>
+            </div>
+            <br>
+            <button type="button" class="action-btn" onclick="viewMore('puttur-details')">Close Details</button>
+        </div>
+
+        <!-- DETAILED SECTION 2: HANUMAGIRI -->
+        <div class="details" id="hanumagiri-details">
+            <h2 class="section-title">Shree Kodandarama Panchamukhi Anjaneya Temple (Hanumagiri)</h2>
+            <p>Hanumagiri brings together a hilltop setting and themes from the Ramayana tradition. The shrines and devotional spaces invite visitors to reflect on the ideals associated with Lord Rama and Lord Hanuman, including courage, loyalty, service, and devotion. Its setting also makes the visit an opportunity to appreciate the landscape around Ishwaramangala.</p>
+
+            <h3>1. History of the Temple & Spiritual Heritage</h3>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCyfRvzVKbu_Keg27Q_2hWwsbW9I3-9PtoK9CmGcu_Ig&s=10" alt="Hanumagiri Temple">
+            <p>
+                Nestled amidst the serene, rolling hillscapes of Ishwaramangala village near Puttur in the Dakshina Kannada district of Karnataka, Hanumagiri stands as a modern pilgrimage titan and cultural sanctuary. Established to seamlessly weave together deep Vedic spirituality (<em>Bhakti</em>), selfless social service (<em>Seva</em>), and national patriotic consciousness (<em>Deshabhakti</em>), Hanumagiri has rapidly evolved into one of the most revered Ramayana heritage centers in South India[cite: 6].
+            </p>
+            <p>
+                According to regional lore and local mythological traditions, when Lord Hanuman flew across the firmament carrying the divine Dronagiri Sanjeevani herb mountain to revive Lakshmana on the battlefield of Lanka, small fragments of sacred flora and celestial soil naturally cascaded onto these hills, endowing the land with eternal healing energy and divine tranquility. Today, the sanctuary also serves as a hub for rural educational upliftment, organic agriculture promotion, indigenous cattle conservation (<em>Goshala</em>), and traditional Vedic studies[cite: 6].
+            </p>
+
+            <h3>2. Complete Main Deity Information & Cosmic Theology</h3>
+            <p>
+                The primary spiritual anchor of Hanumagiri is its monumental, breathtaking <strong>11-foot monolithic statue of Panchamukhi Anjaneya (Five-Faced Lord Hanuman)</strong>, sculpted with exquisite detail out of a single, flawless block of high-density black granite (<em>Krishna Shila</em>). The icon depicts Lord Hanuman in his awe-inspiring cosmic form assumed in Patala Loka to rescue Lord Rama and Lakshmana from the clutches of Ahiravana[cite: 6].
+            </p>
+            <p>
+                Each of the five faces represents distinct cosmic powers: <strong>Sri Anjaneya (East)</strong> for unyielding devotion, humility, and purity of heart; <strong>Sri Narasimha (South)</strong> for absolute fearlessness, courage, and protection from enemies; <strong>Sri Garuda (West)</strong> for warding off venom, negative spells, and toxic influences; <strong>Sri Varaha (North)</strong> for material prosperity, planetary alignment, and stability; and <strong>Sri Hayagriva (Skyward)</strong> for higher Vedic intellect, eloquence, and wisdom. Devotees perform <em>Sindoora Abhisheka</em> and <em>Tailabhisheka</em> to neutralize malefic planetary influences and karmic burdens[cite: 6].
+            </p>
+
+            <h3>3. Architectural Layout & Hillside Engineering</h3>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTStTtPRxt8FAKXC_x08G5iAHQ_r9n4tMXGDKR88BMzxA&s=10" alt="Hanumagiri Temple Architecture">
+            <p>
+                The architectural design of Hanumagiri represents a masterclass in combining traditional Indian temple masonry with modern hill-station landscape planning. Built across elevated terraced hill slopes, the complex incorporates native laterite stone masonry, precision-carved granite pillars, terracotta-tiled open pavilions (<em>Mantapas</em>), and expansive open-air courtyards that capture refreshing mountain breezes[cite: 6].
+            </p>
+            <p>
+                The central sanctum pavilion features a distinctive umbrella-shaped tiered dome (<em>Chatri</em>) supported by towering cylindrical columns, allowing unobstructed panoramic views of the surrounding Western Ghats hills while sheltering the monolithic Panchamukhi Anjaneya icon. The stone-paved ceremonial walkway lined with carved granite bollards leads pilgrims directly toward the sanctum, flanked by hand-carved stone relief plaques chronicling the entire Ramayana epic across the perimeter walls[cite: 6].
+            </p>
+
+            <h3>4. Comprehensive Sub-Deities & Parivara Sannidhis Information</h3>
+            <p>
+                The sacred hill campus of Hanumagiri integrates a powerful and diverse array of sub-deities (<em>Parivara Sannidhis</em>) and cultural monuments[cite: 6]:
+            </p>
+            <ul>
+                <li><strong>Lord Kodandarama Shrine at Ramagiri:</strong> Situated on an elevated ridge dedicated to Lord Rama, Sita, and Lakshmana, symbolizing righteous governance (<em>Ramarajya</em>). Features an imposing 26-foot single-stone sculpture visible across the valley[cite: 6].</li>
+                <li><strong>Bhakta Anjaneya Shrine:</strong> Depicts Hanuman in a humble kneeling posture with folded hands, embodying absolute surrender (<em>Dasyabhakti</em>) and focused dedication before his Lord[cite: 6].</li>
+                <li><strong>Balaganapati Shrine:</strong> Enshrined at the main entry courtyard as a cheerful child-elephant deity clearing pilgrim obstacles at the start of the hillside ascent[cite: 6].</li>
+                <li><strong>Naga Sannidhi:</strong> A sacred tree grove housing ancient stone serpent sculptures (<em>Naga Bimbas</em>) preserved for ecological harmony and lineage health[cite: 6].</li>
+                <li><strong>Bharat Mata Temple & Amar Jawan Memorial at Amaragiri:</strong> South India's second Bharat Mata shrine paired with a military war memorial bridging spirituality with patriotism and honoring fallen Indian soldiers[cite: 6].</li>
+            </ul>
+
+            <h3>5. Major Festivals Celebrated at Hanumagiri</h3>
+            <p>
+                Festivals at Hanumagiri are conducted with grand devotional fervor, featuring continuous chanting, chariot processions, mass community feasts, and patriotic commemorations[cite: 6]:
+            </p>
+
+            <div class="festival-grid">
+                <div class="festival-card">
+                    <h4>A. Hanuman Jayanti & Akhanda Chalisa Chanting</h4>
+                    <p>
+                        The flagship festival of Hanumagiri, celebrated over three grand days in the month of <em>Chaitra</em>. Highlights include continuous 24-hour non-stop chanting of the <em>Hanuman Chalisa</em> by thousands of assembled devotees, continuous <em>Sindoora Abhisheka</em> and <em>Vadamala</em> offerings to the monolithic idol, and a grand evening chariot procession (<em>Rathotsava</em>)[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>B. Sri Rama Navami & Sitarama Kalyanotsava</h4>
+                    <p>
+                        Celebrating the birth of Lord Rama at Ramagiri with nine days of <em>Sundarakanda Parayana</em>, Vedic recitations, <em>Sitarama Kalyanotsava</em> (celestial wedding ceremony ritual), and continuous <em>Ramanama Sankirtana</em>. Massive free meal distribution (<em>Annasantharpana</em>) is conducted for over twenty thousand visiting pilgrims[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>C. Vijayadashami & Amaragiri National Fest</h4>
+                    <p>
+                        A 10-day celebration featuring special <em>Saraswathi Pooja</em>, <em>Ayudha Pooja</em> honoring traditional agricultural tools and national defense heritage at Amaragiri, military veteran honors, and grand evening <em>Shobhayatra</em> processions highlighting the victory of righteousness over evil[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>D. Hanuma Vrata & Margashira Deepotsava</h4>
+                    <p>
+                        Observed in the auspicious month of <em>Margashira</em> with special <em>Pavamana Homa</em>, sacred thread tie rituals (<em>Hanuma Vrata</em>), and hill-wide lamp lighting across Ramagiri and Amaragiri, drawing youth and families from across coastal Karnataka[cite: 6].
+                    </p>
+                </div>
+            </div>
+
+            <h3>6. Shrine Timings & Seva Schedule</h3>
+            <table class="timetable-table">
+                <thead><tr><th>Seva / Pooja Name</th><th>Timings</th></tr></thead>
+                <tbody>
+                    <tr><td>Sindhoora Archane</td><td>Daily</td></tr>
+                    <tr><td>Ashtottara / Sahasranamarchane</td><td>Daily</td></tr>
+                    <tr><td>Pavamana Abhisheka</td><td>Daily</td></tr>
+                    <tr><td>Shani Dosha Nivaranartha Pooja</td><td>Daily</td></tr>
+                    <tr><td>Rangapooja / Mahapooja</td><td>7:30 PM (Sat)</td></tr>
+                    <tr><td>Purna Chandra Sri Rama Mahapooja</td><td>Full Moon</td></tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Address:</strong> Ishwaramangala Village, Puttur Taluk, DK District, Karnataka - 574313 (Visiting Hours: 6:30 AM – 7:30 PM Daily)<br>
+                <strong>Google Maps:</strong> <a href="https://www.bing.com/alink/link?url=https%3a%2f%2fhanumagiri.in%2f&source=serp-local&h=FHy9RoIclRGmVwLX%2bLdmHfcWHZL54eyyREgX5NiPgII%3d&p=lw_magsmlt&ig=306AFA47681342EBA54A5E4CDB35068E&ypid=YNCC01B2E1B7868866" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+            <div style="text-align: center; margin-top: 25px;">
+                <a href="https://hanumagiri.in/" target="_blank" rel="noopener" class="official-link-btn">Visit Official Hanumagiri Portal</a>
+            </div>
+            <br>
+            <button type="button" class="action-btn" onclick="viewMore('hanumagiri-details')">Close Details</button>
+        </div>
+
+        <!-- DETAILED SECTION 3: BIRUMALE GUDDE -->
+        <div class="details" id="birumale-details">
+            <h2 class="section-title">Birumale Gudde (Beeramale Betta), Puttur</h2>
+            <p>Birumale Gudde offers a different experience from the region's temple sites. Its elevated landscape, open spaces, garden environment, and public structures make it a place for recreation and appreciation of nature. The hill also provides an opportunity to discuss the importance of protecting green spaces as towns grow.</p>
+
+            <h3>1. History, Etymology & Wildlife Transformation</h3>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0OhfEAGBTj-sPJ1bODsNF8GmPutMtssKdKudB3PcE7VzeSJxrEHqqQzY&s=10" alt="Birumale Gudde">
+            <p>
+                Rising nearly 1,000 feet above sea level, Birumale Gudde ("Hero's Forest Hill") served as an ancient strategic watchtower and observation post for regional chieftains monitoring valley trade routes across Tulunadu. Developed by municipal and district authorities as an eco-tourism and cultural landmark in Puttur town to provide citizens with a peaceful nature reserve, botanical gardens, and a historical vantage point[cite: 6].
+            </p>
+            <p>
+                <strong>Wildlife History:</strong> Elder accounts from Puttur recall that barely two generations ago, Beeramale Gudde was a dense, untamed thicket where leopards and tigers roamed down the slopes. The transformation of this rugged hill into a manicured urban lung space is one of Puttur's greatest environmental success stories, balancing ecological preservation with public recreation[cite: 6].
+            </p>
+
+            <h3>2. Main Landscape & Environmental Significance</h3>
+            <p>
+                Birumale Gudde functions as the green lung of Puttur town. Its elevated topography offers panoramic 360-degree vantage points overlooking the Western Ghat foothills, Kumaradhara river valley, and surrounding lush areca and coconut plantations. The hill ecosystem is meticulously protected to preserve native medicinal flora, butterfly habitats, and avian biodiversity while providing a serene sanctuary for nature lovers, photographers, and morning walkers[cite: 6].
+            </p>
+            <p>
+                Botanical surveys of the hill slope document dozens of endemic Western Ghats medicinal herbs, wild orchids, jackfruit, mango, and native timber trees that regulate Puttur's microclimate and prevent soil erosion during heavy coastal monsoons[cite: 6].
+            </p>
+
+            <h3>3. Architectural Layout & Summit Structures</h3>
+            <p>
+                <strong>The Gandhi Mantapa Connection:</strong> The open-air stage at the peak, known as the <strong>Gandhi Mantapa</strong>, has served for decades as a focal point for democratic expression, cultural gatherings, and freedom-movement commemorations. Built into the natural hillside contours, it is ingeniously designed so that voices project naturally across the slope without electronic amplification[cite: 6].
+            </p>
+            <p>
+                Alongside the Gandhi Mantapa, the summit houses the sacred <strong>Sri Vishwakarma Temple</strong> and the sprawling <strong>Saalumarada Thimmakka Vrukshodyana</strong> biodiversity park featuring shaded stone-paved walking trails, medicinal plant gardens, children's eco-zones, and panoramic sunset viewpoints[cite: 6].
+            </p>
+
+            <h3>4. Sub-Deities & Shrines Information</h3>
+            <ul>
+                <li><strong>Sri Vishwakarma Temple:</strong> Enshrined at the summit as the presiding shrine for traditional builders, sculptors, goldsmiths, and artisan communities, offering daily archana and spiritual solace[cite: 6].</li>
+                <li><strong>Gandhi Mantapa Open-Air Amphitheater:</strong> A historic memorial structure built for public gatherings, cultural preservation, and national celebrations[cite: 6].</li>
+                <li><strong>Vrukshodyana Sacred Groves:</strong> Preserved ecological zones dedicated to native medicinal flora and environmental harmony named after Padma Shri awardee environmentalist Saalumarada Thimmakka[cite: 6].</li>
+            </ul>
+
+            <h3>5. Major Festivals & Cultural Events at Birumale Gudde</h3>
+            <div class="festival-grid">
+                <div class="festival-card">
+                    <h4>A. National Commemorations at Gandhi Mantapa</h4>
+                    <p>
+                        The historic Gandhi Mantapa amphitheater comes alive during Independence Day (August 15), Republic Day (January 26), and Gandhi Jayanti (October 2), hosting patriotic rallies, flag-hoisting ceremonies, youth cultural programs, and classical music festivals celebrating Karnataka's freedom legacy[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>B. Vishwakarma Jayanti & Vanamahotsava Eco-Fest</h4>
+                    <p>
+                        Celebrated annually at the summit's Sri Vishwakarma Temple with special <em>Homas</em>, artisan tool worship, and community feasts, paired with <em>Vanamahotsava</em> mass tree-planting drives and environmental awareness walks across the Saalumarada Thimmakka Vrukshodyana park[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>C. Puttur Samskruthika Habba & Open-Air Theatre</h4>
+                    <p>
+                        Seasonal evening Yakshagana recitals, folk music concerts, and literary gatherings utilize the natural acoustics of the Gandhi Mantapa amphitheater under starlit skies[cite: 6].
+                    </p>
+                </div>
+            </div>
+
+            <h3>6. Timings</h3>
+            <table class="timetable-table">
+                <thead><tr><th>Zone / Facility</th><th>Hours</th></tr></thead>
+                <tbody>
+                    <tr><td>Vrukshodyana Trails & Park</td><td>6:00 AM – 7:30 PM Daily (Free Entry)</td></tr>
+                    <tr><td>Sri Vishwakarma Temple</td><td>7:00 AM – 7:00 PM Daily</td></tr>
+                    <tr><td>Gandhi Mantapa Amphitheater</td><td>Open Access for Cultural Events</td></tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Address:</strong> Darbe / Bolwar Road Area, Puttur, DK District, Karnataka - 574202<br>
+                <strong>Google Maps:</strong> <a href="https://www.google.com/maps/search/?api=1&query=Birumale+Gudde+Puttur" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+
+            <div style="text-align: center; margin-top: 25px;">
+                <a href="https://www.beeramalehill.com/" target="_blank" rel="noopener" class="official-link-btn">Explore Karnataka Tourism Portal</a>
+            </div>
+            <br>
+            <button type="button" class="action-btn" onclick="viewMore('birumale-details')">Close Details</button>
+        </div>
+
+        <!-- DETAILED SECTION 4: NAVILU BASADI -->
+        <div class="details" id="navilubasadi-details">
+            <h2 class="section-title">Navilu Basadi (Peacock Temple), Vittal / Puttur</h2>
+            <p>Navilu Basadi represents the Jain dimension of Coastal Karnataka's diverse heritage. A basadi is a Jain place of worship, and its religious setting can help visitors learn about Jain values such as non-violence, self-discipline, compassion, and respect for living beings. The name commonly associated with peacocks also gives the site a distinctive identity in local heritage discussions.</p>
+
+            <h3>1. History, Etymology & Location Rationale</h3>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwv8zvZfYVYViH0By-mz0lhFKvA4Y-VbET1EdxK7HE5Q&s=10" alt="Navilu Basadi Temple">
+            <p>
+                An ancient Digambara Jain heritage monument dedicated to Bhagwan Chandranatha Swamy (8th Tirthankara). Built during the Alupa-Jain administrative era and patronized by regional Jain chieftains and merchant guilds to propagate Jain philosophy and absolute non-violence (<em>Ahimsa</em>). Famously named <strong>Navilu Basadi</strong> ("Peacock Temple") because large flocks of wild peacocks historically inhabited and continue to frequent the surrounding riverine forest groves[cite: 6].
+            </p>
+            <p>
+                Located along a winding tributary stream in Vittal to provide the serene isolation essential for Jain monastic meditation, scriptural study, and spiritual reflection away from worldly distractions. During the reign of local Jain chieftains (<em>Heggades</em> and <em>Ballalas</em>) in the Vittal and Puttur regions, the basadi functioned as a center for manuscript preservation (<em>Shastra Bhandara</em>) and ethical community leadership[cite: 6].
+            </p>
+
+            <h3>2. Main Deity Information & Jain Agamas</h3>
+            <p>
+                The presiding deity is <strong>Bhagwan Chandranatha Swamy</strong> (the 8th Tirthankara, whose emblem is the crescent moon), enshrined in lustrous black stone in the meditative lotus posture (<em>Padmasana</em>) embodying absolute peace, detachment (<em>Vairagya</em>), and omniscience (<em>Kevala Jnana</em>)[cite: 6].
+            </p>
+            <p>
+                Daily rituals follow strict Digambara Jain Agamas conducted by hereditary Jain priests (<em>Indras</em>) with sacred water and milk ablutions (<em>Abhisheka</em>), <em>Ashtadravya Pooja</em> (eight-substance worship comprising water, sandalwood, unbroken rice, flowers, sweet offerings, lamp, incense, and fruit), and silent meditation[cite: 6].
+            </p>
+
+            <h3>3. Architectural Mastery & Symbolism</h3>
+            <p>
+                <strong>Vijayanagara Influence:</strong> Detailed studies of the stone carvings on the ceiling and pillars of the primary Chandranatha Swami shrine reveal distinct architectural markers aligned with the Vijayanagara style, dating its structural roots back to at least the 16th century, though oral traditions place its founding even earlier. The structure blends monolithic granite pillar work with coastal sloping terracotta roofs suited to Tulunadu's heavy rains, featuring an inner sanctum (<em>Garbhagriha</em>), vestibule (<em>Sukanasi</em>), and pillared hall (<em>Navaranga Mantapa</em>)[cite: 6].
+            </p>
+            <p>
+                <strong>The Mystery of the Peacock Motifs:</strong> In Jain iconographical tradition, birds and natural elements are frequently utilized to denote purity, watchfulness, and spiritual grace. The unique integration of peacock imagery (<em>Navilu</em>) across its lintels and pillars sets it apart from typical coastal Kerala-style or Hoysala-style shrines, giving it an artistic identity entirely its own[cite: 6].
+            </p>
+
+            <h3>4. Comprehensive Sub-Deities & Guardian Shrines</h3>
+            <ul>
+                <li><strong>Goddess Padmavati Yakshi Shrine:</strong> Dedicated to the divine guardian yakshi of Lord Parshvanatha, revered across Tulunadu for spiritual protection, family harmony, and community well-being[cite: 6].</li>
+                <li><strong>Jwalamalini Devi Shrine:</strong> Enshrined as a powerful protector deity associated with inner transformation, scriptural safeguarding, and obstacle removal[cite: 6].</li>
+                <li><strong>Brahmadeva & Kshetrapala Guardian Shrines:</strong> Positioned along the sacred courtyard and boundary to maintain ritual purity, Dharma protection, and site sanctity[cite: 6].</li>
+            </ul>
+
+            <h3>5. Major Annual Jain Festivals & Celebrations</h3>
+            <div class="festival-grid">
+                <div class="festival-card">
+                    <h4>A. Mahamastakabhisheka & Ashtahnika Vidhana</h4>
+                    <p>
+                        Celebrated with grand devotion through sacred <em>Mastakabhisheka</em> (anointing ceremonies using consecrated water, milk, tender coconut water, sugarcane juice, and herbal sandalwood paste) to Bhagwan Chandranatha Swamy, accompanied by 8-day scriptural recitations (<em>Ashtahnika Vidhana</em>) and silent meditation vows[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>B. Mahavir Jayanti & Paryushana Parva</h4>
+                    <p>
+                        Observed with community processions, chanting of the <em>Namokar Mantra</em>, charitable food and scripture donations (<em>Ahara Dana</em> and <em>Shastra Dana</em>), and evening lamp illuminations that draw Jain families and heritage enthusiasts from across Dakshina Kannada[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>C. Deepavali (Mahavira Nirvana Kalyana) & Shrutapanchami</h4>
+                    <p>
+                        Commemorating Lord Mahavira's attainment of <em>Moksha</em> with rows of ghee lamps across the basadi courtyard and sacred scripture worship on <em>Shrutapanchami</em>, honoring the preservation of ancient Jain palm-leaf texts[cite: 6].
+                    </p>
+                </div>
+            </div>
+
+            <h3>6. Timings</h3>
+            <table class="timetable-table">
+                <thead><tr><th>Session / Seva</th><th>Timings</th></tr></thead>
+                <tbody>
+                    <tr><td>Morning Darshan & Abhisheka</td><td>7:00 AM – 12:30 PM Daily</td></tr>
+                    <tr><td>Evening Darshan & Prayers</td><td>4:30 PM – 7:30 PM Daily</td></tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Address:</strong> Vittal Region, near Puttur Taluk, DK District, Karnataka - 574243<br>
+                <strong>Google Maps:</strong> <a href="https://www.google.com/maps/search/?api=1&query=Navilu+Basadi+Vittal+Puttur" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+
+            <div style="text-align: center; margin-top: 25px;">
+                <a href="https://www.karnataka.com/" target="_blank" rel="noopener" class="official-link-btn">Visit Karnataka Heritage Portal</a>
+            </div>
+            <br>
+            <button type="button" class="action-btn" onclick="viewMore('navilubasadi-details')">Close Details</button>
+        </div>
+
+        <!-- DETAILED SECTION 5: BENDRU TEERTHA -->
+        <div class="details" id="bendruteertha-details">
+            <h2 class="section-title">Bendru Teertha (Natural Hot Water Spring), Irde / Puttur</h2>
+            <p>Bendru Teertha highlights the relationship between natural features and local tradition. The spring is valued as a place of local interest and religious significance, while its water and surrounding environment make it important to approach the site responsibly. Visitors should respect local guidance, avoid littering, and help protect the water source.</p>
+
+            <h3>1. History, Etymology & The Gopalakshetra Legend</h3>
+            <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQvAlG6_xysw1JzsszrbbWuIeHW8HwXgnfNbtLWdwrqrbx9Htlu" alt="Bendru Teertha">
+            <p>
+                In Tulu, <em>Bendru</em> means hot water and <em>Teertha</em> means holy water. Situated along the Seere Hole river in Irde village, Bendru Teertha is <strong>South India's only natural geothermal hot water spring</strong>, where warm mineral water bubbles continuously from deep tectonic fault lines. Developed naturally and later by local panchayats and tourism boards as a protected heritage site in Irde village[cite: 6].
+            </p>
+            <p>
+                <strong>The Gopalakshetra Legend:</strong> Beyond its scientific intrigue, local folklore maintains that the warm spring was protected by the sheer serenity of its environment. Ancient hermits who settled there noted that wild predators and domestic cows drank side-by-side without aggression—a phenomenon they attributed to the sacred, healing energy of the thermal waters[cite: 6].
+            </p>
+
+            <h3>2. Therapeutic Benefits & Modern Environmental Threats</h3>
+            <p>
+                The natural spring water maintains a consistent warm temperature ranging from 37°C to 42°C, rich in dissolved sulphur, calcium, magnesium, and mineral salts. Traditionally used to relieve chronic skin ailments, joint rheumatism, arthritis, and muscular stiffness through natural balneotherapy[cite: 6].
+            </p>
+            <p>
+                <strong>Modern Environmental Threats:</strong> Because the spring relies on a delicate subterranean geothermal plumbing system, modern commercial agriculture (specifically intense arecanut farming) and the proliferation of deep borewells in the immediate vicinity have drastically lowered the local water table. Environmentalists and researchers have long campaigned for stricter zoning and conservation laws to prevent South India's only thermal spring from permanently drying up during the summer months[cite: 6].
+            </p>
+
+            <h3>3. Architectural Layout & Bathing Facilities</h3>
+            <p>
+                The spring site features specially constructed laterite and granite stone bathing pools (<em>Teertha Kunda</em>), protective retaining walls along the Seere Hole riverbank, and changing rooms to accommodate pilgrims and visitors seeking spiritual purification and therapeutic relief. Separate stepped bathing enclosures allow safe, orderly immersion while channeling overflow water cleanly back into the Seere Hole stream[cite: 6].
+            </p>
+            <h3>4. Sub-Deities & River Shrines</h3>
+            <ul>
+                <li><strong>Teerthakatte River Shrine:</strong> A sacred bathing platform where ritual ablutions and ancestral offerings (<em>Pindapradana</em>) are performed during Amavasya[cite: 6].</li>
+                <li><strong>Jala Sannidhi & Naga Bana:</strong> Nature worship shrines honoring aquatic guardian spirits (<em>Jaladevathas</em>), river protectors, and sacred serpent groves along the riverbank[cite: 6].</li>
+            </ul>
+
+            <h3>5. Major Festivals & Holy Bathing Traditions</h3>
+            <div class="festival-grid">
+                <div class="festival-card">
+                    <h4>A. Teertha Amavasya Holy Bathing Fair</h4>
+                    <p>
+                        On the auspicious new moon day (<em>Teertha Amavasya</em> / <em>Aati Amavasya</em>), thousands of pilgrims gather at Bendru Teertha from dawn to take holy thermal dips in the sacred mineral springs, perform ancestral <em>Tarpana</em> rituals along the Seere Hole river, and offer prayers for health and spiritual renewal[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>B. Makara Sankranti & River Conservation Observance</h4>
+                    <p>
+                        During <em>Makara Sankranti</em>, devotees perform sacred morning ablutions to mark the sun's northward journey (<em>Uttarayanam</em>), accompanied by local community river-cleaning drives and ecological awareness gatherings advocating the protection of the Seere Hole watershed[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>C. Mahalaya Amavasya Pitru Paksha Rituals</h4>
+                    <p>
+                        Families from across Dakshina Kannada visit the sacred thermal banks during <em>Mahalaya Amavasya</em> to offer sesame-water oblations (<em>Tila Tarpana</em>) and feed Brahmins and guests in honor of departed ancestors[cite: 6].
+                    </p>
+                </div>
+            </div>
+
+            <h3>6. Visiting Hours</h3>
+            <table class="timetable-table">
+                <thead><tr><th>Details</th><th>Hours / Information</th></tr></thead>
+                <tbody>
+                    <tr><td>Best Visiting Season</td><td>October to May (Post-monsoon & Winter)</td></tr>
+                    <tr><td>Bathing & Visit Hours</td><td>6:00 AM – 6:00 PM Daily (Free Public Access)</td></tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Address:</strong> Irde Village (near Bettampady), Puttur Taluk, DK District, Karnataka - 574259<br>
+                <strong>Google Maps:</strong> <a href="https://www.google.com/maps/search/?api=1&query=Bendru+Teertha+Irde+Puttur" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+
+            <div style="text-align: center; margin-top: 25px;">
+                <a href="https://www.beeramalehill.com/" target="_blank" rel="noopener" class="official-link-btn">Explore Tourism Portal</a>
+            </div>
+            <br>
+            <button type="button" class="action-btn" onclick="viewMore('bendruteertha-details')">Close Details</button>
+        </div>
+
+        <!-- DETAILED SECTION 6: SHIVARAMA KARANTH BALAVANA -->
+        <div class="details" id="balavana-details">
+            <h2 class="section-title">Dr. K. Shivarama Karanth Balavana, Parladka, Puttur</h2>
+            <p>Balavana preserves the memory and creative legacy of Dr. K. Shivarama Karanth. As a cultural and educational space, it can encourage visitors—especially students—to explore literature, theatre, art, the environment, and independent thinking. The memorial connects the life of an influential writer with opportunities for learning and cultural participation.</p>
+
+            <h3>1. History & The Intellectual Laboratory</h3>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV11foKiDQAfl9CiOS-90Dl2I0nnuqsd1FxfFDzNUfYg&s=10" alt="Balavana">
+            <p>
+                A sprawling 6-acre literary, cultural, and children's educational memorial dedicated to Jnanpith Awardee <strong>Dr. Kota Shivarama Karanth</strong> (<em>Kadala Theerada Bhargava</em>). Dr. Karanth lived and worked on this forested hillside estate for 44 years (1930–1974), penning monumental Kannada literary masterpieces such as <em>Chomana Dudi</em>, <em>Bettada Jeeva</em>, <em>Marali Mannige</em>, and <em>Mookajjiya Kanasugalu</em>. Originally built as <strong>Balavana</strong> ("Children's Forest") as an open-air nature learning laboratory where children learned through play, swimming, painting, and drama. Acquired and inaugurated as a state memorial on January 3, 2002[cite: 6].
+            </p>
+            <p>
+                <strong>The Pioneer of Children's Theater:</strong> Dr. Kota Shivarama Karanth did not view writing in isolation from practical community life. At Balavana, he established specialized training modules for children, directing unique open-air dance-dramas and theatrical performances. He believed physical agility and artistic exposure were just as vital as literacy[cite: 6].
+            </p>
+
+            <h3>2. The Swimming Pool Experiment & The Living Museum Experience</h3>
+            <p>
+                <strong>The Swimming Pool Experiment:</strong> True to his iconoclastic nature, Karanth personally designed and dug a swimming pool on the Balavana grounds. At a time when conservative rural norms discouraged swimming or considered it unnecessary for general education, Karanth championed it as an essential life skill and built one of the region's first modern community pools right in his yard[cite: 6].
+            </p>
+            <p>
+                <strong>The Living Museum Experience:</strong> Visitors walking through his preserved residential cottage can observe his personal library, old writing desks, printing press artifacts, and handwritten notes—offering a raw, unfiltered glimpse into the disciplined daily life of a man who single-handedly modernized Kannada literature, children's encyclopedias (<em>Bala Prapancha</em> and <em>Vijnana Prapancha</em>), and Yakshagana folklore studies[cite: 6].
+            </p>
+
+            <h3>3. Memorial Zones & Educational Facilities</h3>
+            <ul>
+                <li><strong>Dr. Karanth Museum House:</strong> Preserved living quarters showcasing his personal manuscripts, research belongings, musical instruments, and literary awards including the Jnanpith citation[cite: 6].</li>
+                <li><strong>Art Gallery (Chitra Shale):</strong> Houses 55 evocative oil paintings vividly bringing to life iconic characters and scenes from Karanth's celebrated novels[cite: 6].</li>
+                <li><strong>Rangamandir Open-Air Amphitheater:</strong> A 2,000-seat open-air auditorium built to host traditional Yakshagana performances, ballet-operas, folk arts, and theatrical workshops[cite: 6].</li>
+                <li><strong>Balavana Children's Park & Nature Trails:</strong> Lush botanical grounds, botanical specimen trees, and play zones embodying Karanth's progressive "learning by doing" educational philosophy[cite: 6].</li>
+            </ul>
+
+            <h3>4. Major Cultural Festivals & Literary Utsavas</h3>
+            <div class="festival-grid">
+                <div class="festival-card">
+                    <h4>A. Karanth Smaranotsava & Yakshagana Festival</h4>
+                    <p>
+                        Celebrated annually around Dr. Karanth's birth anniversary (October 10) and memorial day, the Rangamandir amphitheater hosts multi-day literary conclaves, classical dance-dramas, and traditional <em>Yakshagana Bayalata</em> folk theatre festivals celebrating Karanth's monumental reforms in coastal performing arts[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>B. Makkala Mela (Annual Children's Arts & Nature Camp)</h4>
+                    <p>
+                        Honoring Karanth's vision of holistic child development, Balavana hosts an annual <em>Makkala Mela</em> featuring children's theatre workshops, clay modeling, painting exhibitions, storytelling sessions, and environmental discovery walks across the 6-acre forest campus[cite: 6].
+                    </p>
+                </div>
+
+                <div class="festival-card">
+                    <h4>C. Sahitya Samvada & Folk Arts Conclave</h4>
+                    <p>
+                        Regional writers, Yakshagana scholars, and environmental researchers gather at the Balavana library and auditorium for panel discussions, book releases, and documentary screenings on Tulunadu ecology and literature[cite: 6].
+                    </p>
+                </div>
+            </div>
+
+            <h3>5. Timings & Access</h3>
+            <table class="timetable-table">
+                <thead><tr><th>Facility / Zone</th><th>Timings</th></tr></thead>
+                <tbody>
+                    <tr><td>Museum House & Library</td><td>9:30 AM – 5:30 PM (Closed Mondays; Free Entry)</td></tr>
+                    <tr><td>Balavana Park Grounds</td><td>8:00 AM – 7:00 PM Daily (Open Access)</td></tr>
+                    <tr><td>Rangamandir Amphitheater</td><td>By Prior Booking via District Kannada & Culture Dept</td></tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Address:</strong> Parladka, Puttur, DK District, Karnataka - 574201<br>
+                <strong>Google Maps:</strong> <a href="https://www.bing.com/alink/link?url=https%3a%2f%2fwww.facebook.com%2fBalavanaSwimmingPool&source=serp-local&h=Js%2f%2bCb97nuw%2frXN64SPjAigMD3mEpZVlRh6qAni9aV8%3d&p=lw_magsmlt&ig=90B8F2FD86DA47408FC22C6B049FF052&ypid=YND345807DFD7F8E3B" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+
+            <div style="text-align: center; margin-top: 25px;">
+                <a href="https://karanthabalavana.org/" target="_blank" rel="noopener" class="official-link-btn">Visit Official Balavana Portal</a>
+            </div>
+            <br>
+            <button type="button" class="action-btn" onclick="viewMore('balavana-details')">Close Details</button>
+        </div>
+
+    </section>
+
+    <!-- CULTURE SECTION -->
+    <section id="culture">
+        <h2 class="section-title">Living Culture & Heritage Preservation</h2>
+
+        <div class="intro">
+            <p>
+                Coastal Karnataka's heritage is defined by the coexistence of temple worship, folk <em>Daivaradhane</em> traditions, Jain basadis, Yakshagana theatre, regional languages, crafts, and literary milestones. These traditions are expressed not only through monuments but also through performances, festivals, oral histories, food practices, and community gatherings. Preserving them requires careful documentation, ecological responsibility, and educational outreach.
+            </p>
+        </div>
+
+        <!-- Moving cultural image gallery: click any image for a short description -->
+        <div class="culture-gallery" aria-label="Moving gallery of Tulu Nadu cultural traditions">
+            <div class="culture-gallery-track">
+                <button class="culture-image-card" type="button" data-title="Keddasa – Earth Worship Tradition" data-description="Keddasa is a traditional earth-worship observance in Tulu Nadu. It expresses gratitude and respect for Mother Earth and recognises the importance of the land in agricultural life. The tradition reflects the close relationship between the community, nature and farming.">
+                    <img src="https://th.bing.com/th/id/OIP.lh3wAbVTezUqtXC3s7rNIwHaFj?w=219&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Keddasa earth worship tradition" loading="lazy"><span>Keddasa – Earth Worship</span>
+                </button>
+                <button class="culture-image-card" type="button" data-title="Yakshagana – Traditional Folk Theatre" data-description="Yakshagana is a famous traditional theatre form of coastal Karnataka. It combines dance, music, dialogue, colourful costumes and elaborate facial makeup. Performances often portray stories from the Ramayana and Mahabharata. It plays an important role in preserving traditional storytelling and performing arts.">
+                    <img src="https://th-i.thgim.com/public/news/cities/bangalore/cxrpt/article31871402.ece/alternates/FREE_1200/19BGYAKSHAGANAP2" alt="Yakshagana folk theatre" loading="lazy"><span>Yakshagana – Folk Theatre</span>
+                </button>
+                <button class="culture-image-card" type="button" data-title="Pili Vesha – Tiger Dance" data-description="Pili Vesha is a popular folk dance performed during festivals, especially Mangaluru Dasara. Performers paint their bodies with tiger-like patterns and dance to energetic drum beats. The dance creates excitement and brings people together during celebrations. It represents the lively festive spirit of coastal Karnataka.">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.vGI5eE0i1FsMbn2yogYsoAHaE7?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pili Vesha tiger dance" loading="lazy"><span>Pili Vesha – Tiger Dance</span>
+                </button>
+                <button class="culture-image-card" type="button" data-title="Bhoota Kola – Traditional Spirit Worship" data-description="Bhoota Kola is a traditional ritual practised in Tulu Nadu to honour local spirit deities. The performer wears elaborate costumes, ornaments and colourful makeup. The ritual includes traditional music, dance and ceremonial practices. It reflects the spiritual beliefs and cultural identity of the region.">
+                    <img src="https://th.bing.com/th/id/OIP.ehi30gGUW2pdRYSXj49ajwHaEK?r=0&o=7&rm=3&rs=1&pid=ImgDetMain" alt="Bhoota Kola ritual" loading="lazy"><span>Bhoota Kola – Spirit Worship</span>
+                </button>
+                <button class="culture-image-card" type="button" data-title="Nagaradhane – Serpent Worship" data-description="Nagaradhane is a traditional serpent worship practice followed in Tulu Nadu. It involves worshipping Naga Devata (serpent deity) through special rituals and prayers. Nagabana (sacred serpent groves) are preserved as places of worship and protection of nature. This tradition reflects the community's spiritual beliefs and respect for the environment.">
+                    <img src="https://blr1.digitaloceanspaces.com/newskarnataka.com/wp-content/uploads/2024/08/080820241004.webp" alt="Nagaradhane serpent worship" loading="lazy"><span>Nagaradhane – Serpent Worship</span>
+                </button>
+                <button class="culture-image-card" type="button" data-title="Kori Katta – Traditional Cockfight" data-description="Kori Katta is a historically known rural practice associated with certain traditional gatherings in coastal Karnataka. It involves cockfighting and has been associated with local customs and community events. However, animal welfare concerns and legal restrictions make it a controversial practice today. It can be documented as part of historical cultural practices without promoting animal fighting.">
+                    <img src="https://th.bing.com/th/id/OIP.h0lcWc0BqA-oWl1ioQsI1wHaFJ?w=286&h=199&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Kori Katta historical cockfight practice" loading="lazy"><span>Kori Katta – Traditional Cockfight</span>
+                </button>
+                <button class="culture-image-card" type="button" data-title="Aati Kalenja – Traditional Folk Ritual" data-description="Aati Kalenja is a traditional folk ritual performed during the Aati month in Tulu Nadu. The performer wears colourful costumes, distinctive headgear and traditional ornaments. They visit houses and perform rituals believed to bring protection and prosperity. This tradition reflects the folk beliefs and cultural practices of coastal Karnataka.">
+                    <img src="https://th.bing.com/th/id/OIP.NcyTbiYm5BYNR4nWhdAxZwHaEh?w=288&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Aati Kalenja folk ritual" loading="lazy"><span>Aati Kalenja – Folk Ritual</span>
+                </button>
+                <button class="culture-image-card" type="button" data-title="Keddasa – Earth Worship Tradition" data-description="Keddasa is a traditional earth-worship observance in Tulu Nadu. It expresses gratitude and respect for Mother Earth and recognises the importance of the land in agricultural life. The tradition reflects the close relationship between the community, nature and farming.">
+                    <img src="https://th.bing.com/th/id/OIP.lh3wAbVTezUqtXC3s7rNIwHaFj?w=219&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Keddasa earth worship tradition" loading="lazy"><span>Keddasa – Earth Worship</span>
+                </button>
+
+                <!-- Duplicate cards make the automatic movement loop smoothly -->
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Kambala – Traditional Buffalo Race" data-description="Kambala is a traditional buffalo race celebrated in the coastal region of Tulu Nadu. Farmers race pairs of buffaloes through muddy, water-filled fields. The event showcases the strength, speed and training of the buffaloes. It reflects the agricultural traditions and cultural pride of the Tulu-speaking community.">
+                    <img src="https://th.bing.com/th/id/OIP.4T-k5vQVaYGl6Dga7ALcCAHaEH?w=331&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>Kambala – Buffalo Race</span>
+                </button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Yakshagana – Traditional Folk Theatre" data-description="Yakshagana is a famous traditional theatre form of coastal Karnataka. It combines dance, music, dialogue, colourful costumes and elaborate facial makeup. Performances often portray stories from the Ramayana and Mahabharata. It plays an important role in preserving traditional storytelling and performing arts.">
+                    <img src="https://th-i.thgim.com/public/news/cities/bangalore/cxrpt/article31871402.ece/alternates/FREE_1200/19BGYAKSHAGANAP2" alt="" loading="lazy"><span>Yakshagana – Folk Theatre</span>
+                </button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Pili Vesha – Tiger Dance" data-description="Pili Vesha is a popular folk dance performed during festivals, especially Mangaluru Dasara. Performers paint their bodies with tiger-like patterns and dance to energetic drum beats. The dance creates excitement and brings people together during celebrations. It represents the lively festive spirit of coastal Karnataka.">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.vGI5eE0i1FsMbn2yogYsoAHaE7?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="" loading="lazy"><span>Pili Vesha – Tiger Dance</span>
+                </button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Bhoota Kola – Traditional Spirit Worship" data-description="Bhoota Kola is a traditional ritual practised in Tulu Nadu to honour local spirit deities. The performer wears elaborate costumes, ornaments and colourful makeup. The ritual includes traditional music, dance and ceremonial practices. It reflects the spiritual beliefs and cultural identity of the region.">
+                    <img src="https://th.bing.com/th/id/OIP.ehi30gGUW2pdRYSXj49ajwHaEK?r=0&o=7&rm=3&rs=1&pid=ImgDetMain" alt="" loading="lazy"><span>Bhoota Kola – Spirit Worship</span>
+                </button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Nagaradhane – Serpent Worship" data-description="Nagaradhane is a traditional serpent worship practice followed in Tulu Nadu. It involves worshipping Naga Devata (serpent deity) through special rituals and prayers. Nagabana (sacred serpent groves) are preserved as places of worship and protection of nature. This tradition reflects the community's spiritual beliefs and respect for the environment.">
+                    <img src="https://blr1.digitaloceanspaces.com/newskarnataka.com/wp-content/uploads/2024/08/080820241004.webp" alt="" loading="lazy"><span>Nagaradhane – Serpent Worship</span>
+                </button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Kori Katta – Traditional Cockfight" data-description="Kori Katta is a historically known rural practice associated with certain traditional gatherings in coastal Karnataka. It involves cockfighting and has been associated with local customs and community events. However, animal welfare concerns and legal restrictions make it a controversial practice today. It can be documented as part of historical cultural practices without promoting animal fighting.">
+                    <img src="https://th.bing.com/th/id/OIP.h0lcWc0BqA-oWl1ioQsI1wHaFJ?w=286&h=199&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>Kori Katta – Traditional Cockfight</span>
+                </button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Aati Kalenja – Traditional Folk Ritual" data-description="Aati Kalenja is a traditional folk ritual performed during the Aati month in Tulu Nadu. The performer wears colourful costumes, distinctive headgear and traditional ornaments. They visit houses and perform rituals believed to bring protection and prosperity. This tradition reflects the folk beliefs and cultural practices of coastal Karnataka.">
+                    <img src="https://th.bing.com/th/id/OIP.NcyTbiYm5BYNR4nWhdAxZwHaEh?w=288&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>Aati Kalenja – Folk Ritual</span>
+                </button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Kambala – Traditional Buffalo Race" data-description="Kambala is a traditional buffalo race celebrated in the coastal region of Tulu Nadu. Farmers race pairs of buffaloes through muddy, water-filled fields. The event showcases the strength, speed and training of the buffaloes. It reflects the agricultural traditions and cultural pride of the Tulu-speaking community.">
+                    <img src="https://th.bing.com/th/id/OIP.4T-k5vQVaYGl6Dga7ALcCAHaEH?w=331&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>Kambala – Buffalo Race</span>
+                </button>
+            </div>
+        </div>
+        <div class="culture-description-popup" id="culture-description-popup" role="dialog" aria-modal="false" aria-live="polite">
+            <button class="culture-popup-close" type="button" aria-label="Close description">&times;</button>
+            <h3 id="culture-popup-title"></h3>
+            <p id="culture-popup-text"></p>
+        </div>
+
+        <div class="intro">
+            <h3>Why Digital Preservation Matters</h3>
+            <p>A digital archive can bring photographs, descriptions, maps, interviews, and educational material together in one accessible place. Information should be dated, checked with reliable local sources, credited to its contributors, and updated when details change. Community review is especially important when documenting sacred practices, oral traditions, and culturally sensitive knowledge.</p>
+        </div>
+    </section>
+
+    <!-- FEEDBACK SECTION -->
+    <section id="feedback">
+        <h2 class="section-title">Visitor Feedback & Suggestions</h2>
+        <div class="feedback-container">
+            <p style="text-align: center; margin-bottom: 20px;">
+                Help us improve our digital preservation portal! Please share your thoughts or experience visiting these heritage sites.
+            </p>
+            <form id="heritage-feedback-form" onsubmit="handleFeedbackSubmit(event)">
+                <div class="form-group">
+                    <label for="fb-name">Full Name:</label>
+                    <input type="text" id="fb-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="fb-email">Email Address:</label>
+                    <input type="email" id="fb-email" required placeholder="Enter your email address">
+                </div>
+                <div class="form-group">
+                    <label for="fb-temple">Select Temple / Landmark:</label>
+                    <select id="fb-temple">
+                        <option value="Mahalingeshwara">Mahalingeshwara Temple</option>
+                        <option value="Hanumagiri">Hanumagiri Kshetra</option>
+                        <option value="Birumale">Birumale Gudde</option>
+                        <option value="NaviluBasadi">Navilu Basadi</option>
+                        <option value="BendruTeertha">Bendru Teertha</option>
+                        <option value="Balavana">Shivarama Karanth Balavana</option>
+                        <option value="General">General Portal Feedback</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fb-message">Your Feedback / Message:</label>
+                    <textarea id="fb-message" required placeholder="Write your valuable suggestions or experience..."></textarea>
+                </div>
+                <button type="submit" class="action-btn" style="width: 100%;">Submit Feedback</button>
+            </form>
+            <div id="feedback-success">
+                Thank you for using our digital portal! Your valuable feedback has been submitted to the Digital Heritage preservation team.
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">About This Portal</h2>
+        <div class="intro">
+            <p>
+                This digital heritage portal is an educational initiative dedicated to documenting, archiving, and presenting cultural, historical, architectural, and spiritual information about selected heritage shrines and cultural landmarks in Coastal Karnataka.
+            </p>
+            <p class="intro">The portal is designed for students, visitors, researchers, and anyone interested in the region's heritage. It introduces each selected place through descriptions and supporting visual material, while bringing related cultural themes into a single resource. The aim is to make heritage information easier to discover and to encourage responsible visits and continued learning.</p>
+            <p class="intro"><strong>Preservation approach:</strong> Digital information should complement—not replace—local knowledge, institutional records, and the living traditions of communities. Historical details, timings, festival dates, and visitor instructions should be verified with the respective site or a reliable local authority before a visit or academic use.</p>
+        </div>
+    </section>
+
+    <!-- CLOSING FOOTER -->
+    <footer>
+        <p style="font-weight: bold; font-size: 18px; margin-bottom: 5px;">
+            Digital Heritage Preservation and Cultural Information Portal
+        </p>
+        <p style="font-style: italic; color: #aed0e0;">
+            Preserving Our Heritage for Future Generations
+        </p>
+        <p class="closing-msg">
+            Thank you for using our Digital Heritage Information Portal! Tell us your feedback and experience to help us continuously safeguard and document Karnataka's rich cultural traditions.
+        </p>
+    </footer>
+</div>
+
+<script>
+function exploreHeritage() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("main-site").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+function viewMore(id) {
+    var details = document.getElementById(id);
+
+    if (details.style.display === "block") {
+        details.style.display = "none";
+    } else {
+        var allDetails = document.querySelectorAll('.details');
+        allDetails.forEach(function(el) {
+            el.style.display = 'none';
+        });
+
+        details.style.display = "block";
+        details.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+function handleFeedbackSubmit(event) {
+    event.preventDefault();
+    document.getElementById("heritage-feedback-form").reset();
+    var successMsg = document.getElementById("feedback-success");
+    successMsg.style.display = "block";
+    setTimeout(function() {
+        successMsg.style.display = "none";
+    }, 5000);
+}
+
+// Click an image in the culture gallery to show its compact description popup.
+document.querySelectorAll('#culture .culture-image-card:not([aria-hidden="true"])').forEach(function(card) {
+    card.addEventListener('click', function() {
+        document.getElementById('culture-popup-title').textContent = card.getAttribute('data-title');
+        document.getElementById('culture-popup-text').textContent = card.getAttribute('data-description');
+        document.getElementById('culture-description-popup').style.display = 'block';
+    });
+});
+document.querySelector('#culture .culture-popup-close').addEventListener('click', function() {
+    document.getElementById('culture-description-popup').style.display = 'none';
+});
+</script>
+</body>
+</html>
