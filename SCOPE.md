@@ -1,6 +1,6 @@
 # Project Scope
 
-### Included in the Project
+## Included in the Project
 - Information about Karnataka heritage places.
 - Temple history and cultural details.
 - Festivals and celebrations.
