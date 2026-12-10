@@ -459,6 +459,46 @@ footer p.closing-msg {
 @media (prefers-reduced-motion: reduce) { #culture .culture-gallery-track { animation: none; } }
 @media (max-width: 600px) { #culture .culture-image-card { flex-basis: 205px; width: 205px; } #culture .culture-image-card img { height: 125px; } }
 
+
+/* SEARCH, REVIEWS AND ADMIN DASHBOARD */
+.temple-search-wrap{max-width:760px;margin:0 auto 28px;display:flex;gap:8px;align-items:center}
+.temple-search-wrap input{flex:1;min-width:0;padding:13px 16px;border:2px solid #94b9ce;border-radius:28px;font-size:16px;background:#fff}
+.temple-search-wrap button{border:0;border-radius:50%;width:48px;height:48px;background:#1b3b4d;color:#fff;font-size:21px;cursor:pointer}
+#search-empty{display:none;text-align:center;color:#8a3c32;font-weight:600}
+.rating-input{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:5px}
+.rating-input input{display:none}
+.rating-input label{font-size:32px;color:#c6c6c6;cursor:pointer;line-height:1}
+.rating-input input:checked~label,.rating-input label:hover,.rating-input label:hover~label{color:#f0ad26}
+.review-list{max-width:900px;margin:26px auto 0;display:grid;gap:14px}
+.review-card{background:linear-gradient(145deg,#fff 0%,#f4f9fc 100%);border:1px solid #c2d7e3;border-left:5px solid #2c5e7a;border-radius:15px;padding:20px;box-shadow:0 5px 16px rgba(20,55,75,.09);transition:transform .2s,box-shadow .2s}
+.review-card:hover{transform:translateY(-3px);box-shadow:0 9px 22px rgba(20,55,75,.14)}
+.admin-reply{margin-top:14px;padding:13px 16px;background:#eaf4f7;border-left:4px solid #2c7a68;border-radius:10px;color:#23434b}
+.admin-reply strong{display:block;color:#1d6657;margin-bottom:4px}
+.reply-editor{margin-top:14px;padding:14px;background:#f0f5f8;border-radius:11px;border:1px solid #d1e1e9}
+.reply-editor textarea{width:100%;min-height:82px;padding:11px;border:1px solid #a9c3d1;border-radius:8px;font:inherit;resize:vertical}
+.admin-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:18px 0 26px}
+.admin-stat{padding:18px;border-radius:13px;color:white;background:linear-gradient(135deg,#2c5e7a,#1b3b4d);box-shadow:0 5px 14px rgba(27,59,77,.17)}
+.admin-stat span{display:block;font-size:13px;opacity:.9}.admin-stat strong{display:block;font-size:28px;line-height:1.3;margin-top:4px}
+.admin-section-heading{display:flex;align-items:center;gap:10px;margin:30px 0 12px;color:#1b3b4d;border-bottom:1px solid #d6e4eb;padding-bottom:9px}
+.admin-section-heading:before{content:'';width:5px;height:24px;border-radius:5px;background:#6b8e9f}
+.review-stars{color:#e6a323;font-size:20px;letter-spacing:2px}
+.review-meta{font-size:13px;color:#667780}
+.admin-panel{max-width:1050px;margin:auto;background:#fff;border:1px solid #c2d7e3;border-radius:16px;padding:26px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.admin-login{max-width:480px;margin:0 auto}
+.password-row{display:flex;gap:8px;align-items:center}
+.password-row input{flex:1;min-width:0}
+.eye-btn{border:1px solid #94b9ce;background:#edf5f8;border-radius:8px;padding:11px 13px;cursor:pointer;font-size:20px}
+.admin-tools{display:none}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;margin-top:20px}
+.admin-item{border:1px solid #d3e1e8;border-radius:10px;padding:15px;background:#f8fbfc}
+.admin-item input,.admin-item textarea{width:100%;padding:9px;margin:5px 0 10px;border:1px solid #a9c3d1;border-radius:6px}
+.admin-item textarea{min-height:75px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-actions button,.admin-small-btn{border:0;border-radius:7px;padding:9px 13px;cursor:pointer;background:#2c5e7a;color:#fff;font-weight:600}
+.admin-actions .delete-btn{background:#a33c36}
+.admin-status{font-weight:600;color:#17643b;margin:12px 0}
+@media(max-width:600px){.temple-search-wrap{padding:0 8px}.admin-panel{padding:15px}.password-row{align-items:stretch}}
+
 </style>
 </head>
 <body>
@@ -503,6 +543,7 @@ footer p.closing-msg {
         <a href="#temples" class="nav-btn">Temples & Landmarks</a>
         <a href="#culture" class="nav-btn">Culture</a>
         <a href="#feedback" class="nav-btn">Feedback</a>
+        <a href="#admin" class="nav-btn" onclick="openAdminDashboard(event)">Admin</a>
         <a href="#about" class="nav-btn">About</a>
     </nav>
 
@@ -517,7 +558,12 @@ footer p.closing-msg {
     <!-- TEMPLES & LANDMARKS SECTION -->
     <section id="temples">
         <h2 class="section-title">Explore Our Temples & Landmarks</h2>
-        <div class="temple-cards">
+        <div class="temple-search-wrap">
+            <input type="search" id="temple-search" placeholder="Search temples and landmarks..." aria-label="Search temples and landmarks">
+            <button type="button" aria-label="Search" onclick="searchTemples()">⌕</button>
+        </div>
+        <p id="search-empty">No matching temples or landmarks found.</p>
+        <div class="temple-cards" id="temple-cards">
 
             <!-- CARD 1: MAHALINGESHWARA -->
             <div class="card">
@@ -569,7 +615,7 @@ footer p.closing-msg {
 
             <!-- CARD 5: BENDRU TEERTHA -->
             <div class="card">
-                <img src="https://images.nativeplanet.com/img/2017/06/21-1498023270-9-.jpg" alt="Bendru Teertha Hot Water Spring">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RxvV7ozZSqKthBOXetsb6lywmlLI85M_XTIxG56HyeaJTdiKhWbPk-YR6zFkvf5_2aCgWt_W3Z1kl6WUHc46YQFS2YtC4jZh7TMaXVCXE-K0oZwZ18xcgSrxHE_VGeM3uOyWfL=w193-h138-n-k-no-nu" alt="Bendru Teertha Hot Water Spring">
                 <h3>Bendru Teertha (Natural Hot Water Spring), Irde / Puttur</h3>
                 <p>
                     South India's sole natural geothermal hot water spring situated along the Seere Hole river in Irde village, celebrated for sulphur-rich therapeutic mineral waters (37°C–42°C) and Teertha Amavasya traditions.
@@ -581,7 +627,7 @@ footer p.closing-msg {
 
             <!-- CARD 6: SHIVARAMA KARANTH BALAVANA -->
             <div class="card">
-                <img src="https://visitputturcity.github.io/tourism/Images/baalawana_park.jpg" alt="Dr. K. Shivarama Karanth Balavana Puttur">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RZk9eW0Aa0nq9_H57ag4Gt4iPZxunrBaK7xEawUPLpIewhmrN_KT5tDV5rPUkdOiY5wDKnl5Mf7mCsn0IRmWk14P2mJgvJUM97MJ0ngqTjCpi1pBZyebzM51bhZbopsyiKWz2xJA=w193-h138-n-k-no-nu" alt="Dr. K. Shivarama Karanth Balavana Puttur">
                 <h3>Dr. K. Shivarama Karanth Balavana, Parladka, Puttur</h3>
                 <p>
                     A sprawling 6-acre literary, cultural, and children's educational memorial established around the 44-year residence of Jnanpith Awardee Dr. K. Shivarama Karanth, featuring his museum house and the grand Rangamandir amphitheater.
@@ -708,11 +754,11 @@ footer p.closing-msg {
 
             <div class="info-box">
                 <strong>Address:</strong> Puttur, Dakshina Kannada, Karnataka - 574201 (Visiting Hours: 5:30 AM – 8:30 PM Daily)<br>
-                <strong>Google Maps:</strong> <a href="https://www.bing.com/alink/link?url=https%3a%2f%2fwww.putturtemple.org%2f&source=serp-local&h=EsMtWNa4Lp4%2bdgegMjIfR9KxXxqI5asGpU2ECh5F4hk%3d&p=lw_magsmlt&ig=4D4500A43EC849559D38F15A1D5E272D&ypid=YNBDA88CA8EFAAE2A0" target="_blank" rel="noopener">Get Directions</a>
+                <strong>Google Maps:</strong> <a href="https://www.google.com/maps/search/?api=1&query=Mahatobhara+Sri+Mahalingeshwara+Temple+Puttur+574201" target="_blank" rel="noopener">Get Directions</a>
             </div>
 
             <div style="text-align: center; margin-top: 25px;">
-                <a href="https://itms.kar.nic.in/hrcehome/index_temple.php?tid=34" target="_blank" rel="noopener" class="official-link-btn">Visit Official Temple Portal</a>
+                <a href="https://en.wikipedia.org/wiki/Puttur_Shree_Mahalingeshwara_Temple" target="_blank" rel="noopener" class="official-link-btn">Visit Official Temple Portal</a>
             </div>
             <br>
             <button type="button" class="action-btn" onclick="viewMore('puttur-details')">Close Details</button>
@@ -811,10 +857,10 @@ footer p.closing-msg {
 
             <div class="info-box">
                 <strong>Address:</strong> Ishwaramangala Village, Puttur Taluk, DK District, Karnataka - 574313 (Visiting Hours: 6:30 AM – 7:30 PM Daily)<br>
-                <strong>Google Maps:</strong> <a href="https://www.bing.com/alink/link?url=https%3a%2f%2fhanumagiri.in%2f&source=serp-local&h=FHy9RoIclRGmVwLX%2bLdmHfcWHZL54eyyREgX5NiPgII%3d&p=lw_magsmlt&ig=306AFA47681342EBA54A5E4CDB35068E&ypid=YNCC01B2E1B7868866" target="_blank" rel="noopener">Get Directions</a>
+                <strong>Google Maps:</strong> <a href="https://www.google.com/maps/search/?api=1&query=Hanumagiri+Panchamukhi+Anjaneya+Temple+Ishwaramangala" target="_blank" rel="noopener">Get Directions</a>
             </div>
             <div style="text-align: center; margin-top: 25px;">
-                <a href="https://hanumagiri.in/" target="_blank" rel="noopener" class="official-link-btn">Visit Official Hanumagiri Portal</a>
+                <a href="https://hanumagiri.in/lang/en" target="_blank" rel="noopener" class="official-link-btn">Visit Official Hanumagiri Portal</a>
             </div>
             <br>
             <button type="button" class="action-btn" onclick="viewMore('hanumagiri-details')">Close Details</button>
@@ -897,7 +943,7 @@ footer p.closing-msg {
             </div>
 
             <div style="text-align: center; margin-top: 25px;">
-                <a href="https://www.beeramalehill.com/" target="_blank" rel="noopener" class="official-link-btn">Explore Karnataka Tourism Portal</a>
+                <a href="https://karnatakatourism.org/" target="_blank" rel="noopener" class="official-link-btn">Explore Karnataka Tourism Portal</a>
             </div>
             <br>
             <button type="button" class="action-btn" onclick="viewMore('birumale-details')">Close Details</button>
@@ -1056,7 +1102,7 @@ footer p.closing-msg {
             </div>
 
             <div style="text-align: center; margin-top: 25px;">
-                <a href="https://www.beeramalehill.com/" target="_blank" rel="noopener" class="official-link-btn">Explore Tourism Portal</a>
+                <a href="https://karnatakatourism.org/" target="_blank" rel="noopener" class="official-link-btn">Explore Tourism Portal</a>
             </div>
             <br>
             <button type="button" class="action-btn" onclick="viewMore('bendruteertha-details')">Close Details</button>
@@ -1128,11 +1174,11 @@ footer p.closing-msg {
 
             <div class="info-box">
                 <strong>Address:</strong> Parladka, Puttur, DK District, Karnataka - 574201<br>
-                <strong>Google Maps:</strong> <a href="https://www.bing.com/alink/link?url=https%3a%2f%2fwww.facebook.com%2fBalavanaSwimmingPool&source=serp-local&h=Js%2f%2bCb97nuw%2frXN64SPjAigMD3mEpZVlRh6qAni9aV8%3d&p=lw_magsmlt&ig=90B8F2FD86DA47408FC22C6B049FF052&ypid=YND345807DFD7F8E3B" target="_blank" rel="noopener">Get Directions</a>
+                <strong>Google Maps:</strong> <a href="https://www.google.com/maps/search/?api=1&query=Dr+K+Shivarama+Karanth+Balavana+Puttur" target="_blank" rel="noopener">Get Directions</a>
             </div>
 
             <div style="text-align: center; margin-top: 25px;">
-                <a href="https://karanthabalavana.org/" target="_blank" rel="noopener" class="official-link-btn">Visit Official Balavana Portal</a>
+                <a href="https://karanthabalavana.org/en" target="_blank" rel="noopener" class="official-link-btn">Visit Official Balavana Portal</a>
             </div>
             <br>
             <button type="button" class="action-btn" onclick="viewMore('balavana-details')">Close Details</button>
@@ -1153,56 +1199,40 @@ footer p.closing-msg {
         <!-- Moving cultural image gallery: click any image for a short description -->
         <div class="culture-gallery" aria-label="Moving gallery of Tulu Nadu cultural traditions">
             <div class="culture-gallery-track">
-                <button class="culture-image-card" type="button" data-title="Keddasa – Earth Worship Tradition" data-description="Keddasa is a traditional earth-worship observance in Tulu Nadu. It expresses gratitude and respect for Mother Earth and recognises the importance of the land in agricultural life. The tradition reflects the close relationship between the community, nature and farming.">
-                    <img src="https://th.bing.com/th/id/OIP.lh3wAbVTezUqtXC3s7rNIwHaFj?w=219&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Keddasa earth worship tradition" loading="lazy"><span>Keddasa – Earth Worship</span>
+                <button class="culture-image-card" type="button" data-title="Kambala – Traditional Buffalo Race" data-description="Kambala is a traditional buffalo race celebrated in the coastal region of Tulu Nadu. Farmers race pairs of buffaloes through muddy, water-filled fields. The event showcases the strength, speed and training of the buffaloes. It reflects the agricultural traditions and cultural pride of the Tulu-speaking community.">
+                    <img src="https://th.bing.com/th/id/OIP.4T-k5vQVaYGl6Dga7ALcCAHaEH?w=331&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Kambala buffalo race" loading="lazy"><span>1. Kambala – Buffalo Race</span>
                 </button>
                 <button class="culture-image-card" type="button" data-title="Yakshagana – Traditional Folk Theatre" data-description="Yakshagana is a famous traditional theatre form of coastal Karnataka. It combines dance, music, dialogue, colourful costumes and elaborate facial makeup. Performances often portray stories from the Ramayana and Mahabharata. It plays an important role in preserving traditional storytelling and performing arts.">
-                    <img src="https://th-i.thgim.com/public/news/cities/bangalore/cxrpt/article31871402.ece/alternates/FREE_1200/19BGYAKSHAGANAP2" alt="Yakshagana folk theatre" loading="lazy"><span>Yakshagana – Folk Theatre</span>
+                    <img src="https://th.bing.com/th/id/OIP.ONRwVVSi2n6rLLd18O4cYQHaEK?w=286&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Yakshagana folk theatre" loading="lazy"><span>2. Yakshagana – Folk Theatre</span>
                 </button>
                 <button class="culture-image-card" type="button" data-title="Pili Vesha – Tiger Dance" data-description="Pili Vesha is a popular folk dance performed during festivals, especially Mangaluru Dasara. Performers paint their bodies with tiger-like patterns and dance to energetic drum beats. The dance creates excitement and brings people together during celebrations. It represents the lively festive spirit of coastal Karnataka.">
-                    <img src="https://tse4.mm.bing.net/th/id/OIP.vGI5eE0i1FsMbn2yogYsoAHaE7?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pili Vesha tiger dance" loading="lazy"><span>Pili Vesha – Tiger Dance</span>
+                    <img src="https://th.bing.com/th/id/OIP.lde30i-9CR9e2qeuWBID2QHaE6?w=285&h=189&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Pili Vesha tiger dance" loading="lazy"><span>3. Pili Vesha – Tiger Dance</span>
                 </button>
                 <button class="culture-image-card" type="button" data-title="Bhoota Kola – Traditional Spirit Worship" data-description="Bhoota Kola is a traditional ritual practised in Tulu Nadu to honour local spirit deities. The performer wears elaborate costumes, ornaments and colourful makeup. The ritual includes traditional music, dance and ceremonial practices. It reflects the spiritual beliefs and cultural identity of the region.">
-                    <img src="https://th.bing.com/th/id/OIP.ehi30gGUW2pdRYSXj49ajwHaEK?r=0&o=7&rm=3&rs=1&pid=ImgDetMain" alt="Bhoota Kola ritual" loading="lazy"><span>Bhoota Kola – Spirit Worship</span>
-                </button>
-                <button class="culture-image-card" type="button" data-title="Nagaradhane – Serpent Worship" data-description="Nagaradhane is a traditional serpent worship practice followed in Tulu Nadu. It involves worshipping Naga Devata (serpent deity) through special rituals and prayers. Nagabana (sacred serpent groves) are preserved as places of worship and protection of nature. This tradition reflects the community's spiritual beliefs and respect for the environment.">
-                    <img src="https://blr1.digitaloceanspaces.com/newskarnataka.com/wp-content/uploads/2024/08/080820241004.webp" alt="Nagaradhane serpent worship" loading="lazy"><span>Nagaradhane – Serpent Worship</span>
-                </button>
-                <button class="culture-image-card" type="button" data-title="Kori Katta – Traditional Cockfight" data-description="Kori Katta is a historically known rural practice associated with certain traditional gatherings in coastal Karnataka. It involves cockfighting and has been associated with local customs and community events. However, animal welfare concerns and legal restrictions make it a controversial practice today. It can be documented as part of historical cultural practices without promoting animal fighting.">
-                    <img src="https://th.bing.com/th/id/OIP.h0lcWc0BqA-oWl1ioQsI1wHaFJ?w=286&h=199&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Kori Katta historical cockfight practice" loading="lazy"><span>Kori Katta – Traditional Cockfight</span>
+                    <img src="https://th.bing.com/th/id/OIP.lkAav_cRdnqa_QtUApNsxwHaNK?w=132&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Bhoota Kola ritual" loading="lazy"><span>4. Bhoota Kola – Spirit Worship</span>
                 </button>
                 <button class="culture-image-card" type="button" data-title="Aati Kalenja – Traditional Folk Ritual" data-description="Aati Kalenja is a traditional folk ritual performed during the Aati month in Tulu Nadu. The performer wears colourful costumes, distinctive headgear and traditional ornaments. They visit houses and perform rituals believed to bring protection and prosperity. This tradition reflects the folk beliefs and cultural practices of coastal Karnataka.">
-                    <img src="https://th.bing.com/th/id/OIP.NcyTbiYm5BYNR4nWhdAxZwHaEh?w=288&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Aati Kalenja folk ritual" loading="lazy"><span>Aati Kalenja – Folk Ritual</span>
+                    <img src="https://th.bing.com/th/id/OIP.NcyTbiYm5BYNR4nWhdAxZwHaEh?w=288&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Aati Kalenja folk ritual" loading="lazy"><span>5. Aati Kalenja – Folk Ritual</span>
                 </button>
-                <button class="culture-image-card" type="button" data-title="Keddasa – Earth Worship Tradition" data-description="Keddasa is a traditional earth-worship observance in Tulu Nadu. It expresses gratitude and respect for Mother Earth and recognises the importance of the land in agricultural life. The tradition reflects the close relationship between the community, nature and farming.">
-                    <img src="https://th.bing.com/th/id/OIP.lh3wAbVTezUqtXC3s7rNIwHaFj?w=219&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Keddasa earth worship tradition" loading="lazy"><span>Keddasa – Earth Worship</span>
+                <button class="culture-image-card" type="button" data-title="Bhoota Kola – Community Worship and Rituals" data-description="Bhoota Kola is an important traditional spirit worship ritual of Tulu Nadu. It involves the worship of local guardian spirits and deities through ceremonies and offerings. Community members gather to participate in the rituals and seek blessings. It helps preserve the spiritual traditions and cultural heritage of the region.">
+                    <img src="https://th.bing.com/th/id/OIP.DVm8A95DHSYaSFSmnW4YzQAAAA?w=181&h=162&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Community Bhoota Kola worship" loading="lazy"><span>6. Bhoota Kola – Community Worship</span>
+                </button>
+                <button class="culture-image-card" type="button" data-title="Nagaradhane – Serpent Worship" data-description="Nagaradhane is a traditional serpent worship practice followed in Tulu Nadu. It involves worshipping Naga Devata (serpent deity) through special rituals and prayers. Nagabana (sacred serpent groves) are preserved as places of worship and protection of nature. This tradition reflects the community's spiritual beliefs and respect for the environment.">
+                    <img src="https://th.bing.com/th/id/OIP.Rh5fTZzI_qRgvZ-y22i91gHaE7?w=262&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Nagaradhane serpent worship" loading="lazy"><span>7. Nagaradhane – Serpent Worship</span>
+                </button>
+                <button class="culture-image-card" type="button" data-title="Keddasa – Earth Worship Tradition" data-description="Keddasa is a traditional observance associated with the worship of Mother Earth in Tulu Nadu. It expresses gratitude towards nature and respect for the earth's importance in agriculture. Special rituals and offerings are performed as part of this observance. It represents the close relationship between nature, farming and traditional beliefs.">
+                    <img src="https://th.bing.com/th/id/OIP.lh3wAbVTezUqtXC3s7rNIwHaFj?w=249&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Keddasa earth worship tradition" loading="lazy"><span>8. Keddasa – Earth Worship</span>
                 </button>
 
                 <!-- Duplicate cards make the automatic movement loop smoothly -->
-                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Kambala – Traditional Buffalo Race" data-description="Kambala is a traditional buffalo race celebrated in the coastal region of Tulu Nadu. Farmers race pairs of buffaloes through muddy, water-filled fields. The event showcases the strength, speed and training of the buffaloes. It reflects the agricultural traditions and cultural pride of the Tulu-speaking community.">
-                    <img src="https://th.bing.com/th/id/OIP.4T-k5vQVaYGl6Dga7ALcCAHaEH?w=331&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>Kambala – Buffalo Race</span>
-                </button>
-                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Yakshagana – Traditional Folk Theatre" data-description="Yakshagana is a famous traditional theatre form of coastal Karnataka. It combines dance, music, dialogue, colourful costumes and elaborate facial makeup. Performances often portray stories from the Ramayana and Mahabharata. It plays an important role in preserving traditional storytelling and performing arts.">
-                    <img src="https://th-i.thgim.com/public/news/cities/bangalore/cxrpt/article31871402.ece/alternates/FREE_1200/19BGYAKSHAGANAP2" alt="" loading="lazy"><span>Yakshagana – Folk Theatre</span>
-                </button>
-                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Pili Vesha – Tiger Dance" data-description="Pili Vesha is a popular folk dance performed during festivals, especially Mangaluru Dasara. Performers paint their bodies with tiger-like patterns and dance to energetic drum beats. The dance creates excitement and brings people together during celebrations. It represents the lively festive spirit of coastal Karnataka.">
-                    <img src="https://tse4.mm.bing.net/th/id/OIP.vGI5eE0i1FsMbn2yogYsoAHaE7?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="" loading="lazy"><span>Pili Vesha – Tiger Dance</span>
-                </button>
-                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Bhoota Kola – Traditional Spirit Worship" data-description="Bhoota Kola is a traditional ritual practised in Tulu Nadu to honour local spirit deities. The performer wears elaborate costumes, ornaments and colourful makeup. The ritual includes traditional music, dance and ceremonial practices. It reflects the spiritual beliefs and cultural identity of the region.">
-                    <img src="https://th.bing.com/th/id/OIP.ehi30gGUW2pdRYSXj49ajwHaEK?r=0&o=7&rm=3&rs=1&pid=ImgDetMain" alt="" loading="lazy"><span>Bhoota Kola – Spirit Worship</span>
-                </button>
-                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Nagaradhane – Serpent Worship" data-description="Nagaradhane is a traditional serpent worship practice followed in Tulu Nadu. It involves worshipping Naga Devata (serpent deity) through special rituals and prayers. Nagabana (sacred serpent groves) are preserved as places of worship and protection of nature. This tradition reflects the community's spiritual beliefs and respect for the environment.">
-                    <img src="https://blr1.digitaloceanspaces.com/newskarnataka.com/wp-content/uploads/2024/08/080820241004.webp" alt="" loading="lazy"><span>Nagaradhane – Serpent Worship</span>
-                </button>
-                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Kori Katta – Traditional Cockfight" data-description="Kori Katta is a historically known rural practice associated with certain traditional gatherings in coastal Karnataka. It involves cockfighting and has been associated with local customs and community events. However, animal welfare concerns and legal restrictions make it a controversial practice today. It can be documented as part of historical cultural practices without promoting animal fighting.">
-                    <img src="https://th.bing.com/th/id/OIP.h0lcWc0BqA-oWl1ioQsI1wHaFJ?w=286&h=199&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>Kori Katta – Traditional Cockfight</span>
-                </button>
-                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Aati Kalenja – Traditional Folk Ritual" data-description="Aati Kalenja is a traditional folk ritual performed during the Aati month in Tulu Nadu. The performer wears colourful costumes, distinctive headgear and traditional ornaments. They visit houses and perform rituals believed to bring protection and prosperity. This tradition reflects the folk beliefs and cultural practices of coastal Karnataka.">
-                    <img src="https://th.bing.com/th/id/OIP.NcyTbiYm5BYNR4nWhdAxZwHaEh?w=288&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>Aati Kalenja – Folk Ritual</span>
-                </button>
-                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Kambala – Traditional Buffalo Race" data-description="Kambala is a traditional buffalo race celebrated in the coastal region of Tulu Nadu. Farmers race pairs of buffaloes through muddy, water-filled fields. The event showcases the strength, speed and training of the buffaloes. It reflects the agricultural traditions and cultural pride of the Tulu-speaking community.">
-                    <img src="https://th.bing.com/th/id/OIP.4T-k5vQVaYGl6Dga7ALcCAHaEH?w=331&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>Kambala – Buffalo Race</span>
-                </button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Kambala – Traditional Buffalo Race" data-description="Kambala is a traditional buffalo race celebrated in the coastal region of Tulu Nadu. Farmers race pairs of buffaloes through muddy, water-filled fields. The event showcases the strength, speed and training of the buffaloes. It reflects the agricultural traditions and cultural pride of the Tulu-speaking community."><img src="https://th.bing.com/th/id/OIP.4T-k5vQVaYGl6Dga7ALcCAHaEH?w=331&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>1. Kambala – Buffalo Race</span></button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Yakshagana – Traditional Folk Theatre" data-description="Yakshagana is a famous traditional theatre form of coastal Karnataka. It combines dance, music, dialogue, colourful costumes and elaborate facial makeup. Performances often portray stories from the Ramayana and Mahabharata. It plays an important role in preserving traditional storytelling and performing arts."><img src="https://th.bing.com/th/id/OIP.ONRwVVSi2n6rLLd18O4cYQHaEK?w=286&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>2. Yakshagana – Folk Theatre</span></button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Pili Vesha – Tiger Dance" data-description="Pili Vesha is a popular folk dance performed during festivals, especially Mangaluru Dasara. Performers paint their bodies with tiger-like patterns and dance to energetic drum beats. The dance creates excitement and brings people together during celebrations. It represents the lively festive spirit of coastal Karnataka."><img src="https://th.bing.com/th/id/OIP.lde30i-9CR9e2qeuWBID2QHaE6?w=285&h=189&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>3. Pili Vesha – Tiger Dance</span></button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Bhoota Kola – Traditional Spirit Worship" data-description="Bhoota Kola is a traditional ritual practised in Tulu Nadu to honour local spirit deities. The performer wears elaborate costumes, ornaments and colourful makeup. The ritual includes traditional music, dance and ceremonial practices. It reflects the spiritual beliefs and cultural identity of the region."><img src="https://th.bing.com/th/id/OIP.lkAav_cRdnqa_QtUApNsxwHaNK?w=132&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>4. Bhoota Kola – Spirit Worship</span></button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Aati Kalenja – Traditional Folk Ritual" data-description="Aati Kalenja is a traditional folk ritual performed during the Aati month in Tulu Nadu. The performer wears colourful costumes, distinctive headgear and traditional ornaments. They visit houses and perform rituals believed to bring protection and prosperity. This tradition reflects the folk beliefs and cultural practices of coastal Karnataka."><img src="https://th.bing.com/th/id/OIP.NcyTbiYm5BYNR4nWhdAxZwHaEh?w=288&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>5. Aati Kalenja – Folk Ritual</span></button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Bhoota Kola – Community Worship and Rituals" data-description="Bhoota Kola is an important traditional spirit worship ritual of Tulu Nadu. It involves the worship of local guardian spirits and deities through ceremonies and offerings. Community members gather to participate in the rituals and seek blessings. It helps preserve the spiritual traditions and cultural heritage of the region."><img src="https://th.bing.com/th/id/OIP.DVm8A95DHSYaSFSmnW4YzQAAAA?w=181&h=162&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>6. Bhoota Kola – Community Worship</span></button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Nagaradhane – Serpent Worship" data-description="Nagaradhane is a traditional serpent worship practice followed in Tulu Nadu. It involves worshipping Naga Devata (serpent deity) through special rituals and prayers. Nagabana (sacred serpent groves) are preserved as places of worship and protection of nature. This tradition reflects the community's spiritual beliefs and respect for the environment."><img src="https://th.bing.com/th/id/OIP.Rh5fTZzI_qRgvZ-y22i91gHaE7?w=262&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>7. Nagaradhane – Serpent Worship</span></button>
+                <button class="culture-image-card" type="button" aria-hidden="true" tabindex="-1" data-title="Keddasa – Earth Worship Tradition" data-description="Keddasa is a traditional observance associated with the worship of Mother Earth in Tulu Nadu. It expresses gratitude towards nature and respect for the earth's importance in agriculture. Special rituals and offerings are performed as part of this observance. It represents the close relationship between nature, farming and traditional beliefs."><img src="https://th.bing.com/th/id/OIP.lh3wAbVTezUqtXC3s7rNIwHaFj?w=249&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="" loading="lazy"><span>8. Keddasa – Earth Worship</span></button>
             </div>
         </div>
         <div class="culture-description-popup" id="culture-description-popup" role="dialog" aria-modal="false" aria-live="polite">
@@ -1246,6 +1276,16 @@ footer p.closing-msg {
                     </select>
                 </div>
                 <div class="form-group">
+                    <label>Rate your experience:</label>
+                    <div class="rating-input" aria-label="Choose a star rating">
+                        <input type="radio" id="star5" name="fb-rating" value="5" required><label for="star5" title="5 stars">★</label>
+                        <input type="radio" id="star4" name="fb-rating" value="4"><label for="star4" title="4 stars">★</label>
+                        <input type="radio" id="star3" name="fb-rating" value="3"><label for="star3" title="3 stars">★</label>
+                        <input type="radio" id="star2" name="fb-rating" value="2"><label for="star2" title="2 stars">★</label>
+                        <input type="radio" id="star1" name="fb-rating" value="1"><label for="star1" title="1 star">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
                     <label for="fb-message">Your Feedback / Message:</label>
                     <textarea id="fb-message" required placeholder="Write your valuable suggestions or experience..."></textarea>
                 </div>
@@ -1253,6 +1293,54 @@ footer p.closing-msg {
             </form>
             <div id="feedback-success">
                 Thank you for using our digital portal! Your valuable feedback has been submitted to the Digital Heritage preservation team.
+            </div>
+        </div>
+        <h3 class="section-title" style="font-size:26px;margin-top:45px;">Visitor Reviews & Ratings</h3>
+        <div id="public-review-list" class="review-list"><p class="intro">No reviews have been submitted yet. Be the first to share your experience!</p></div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="admin">
+        <h2 class="section-title">Admin Dashboard</h2>
+        <div class="admin-panel">
+            <div id="admin-login" class="admin-login">
+                <p class="intro">Administrator login is required to manage temple information and review visitor feedback.</p>
+                <div class="form-group">
+                    <label for="admin-password">Admin Password:</label>
+                    <div class="password-row">
+                        <input type="password" id="admin-password" placeholder="Enter admin password" autocomplete="current-password">
+                        <button type="button" class="eye-btn" id="toggle-password" aria-label="Show password" title="Show or hide password">👁</button>
+                    </div>
+                </div>
+                <button type="button" class="action-btn" onclick="adminLogin()">Login</button>
+                <p id="admin-login-error" style="display:none;color:#a33c36;font-weight:600;">Incorrect password. Please try again.</p>
+                <p class="review-meta">Demo admin password: <strong>heritage@123</strong></p>
+            </div>
+            <div id="admin-tools" class="admin-tools">
+                <div class="admin-actions">
+                    <button type="button" onclick="showAddTempleForm()">＋ Add Temple / Landmark</button>
+                    <button type="button" onclick="adminLogout()" style="background:#586873;">Logout</button>
+                </div>
+                <p id="admin-status" class="admin-status" aria-live="polite"></p>
+                <div class="admin-stat-grid">
+                    <div class="admin-stat"><span>Total visitor reviews</span><strong id="admin-review-count">0</strong></div>
+                    <div class="admin-stat"><span>Average rating</span><strong id="admin-average-rating">—</strong></div>
+                    <div class="admin-stat"><span>Replies published</span><strong id="admin-reply-count">0</strong></div>
+                </div>
+                <div id="add-temple-form" class="admin-item" style="display:none;margin-top:18px;">
+                    <h3>Add New Temple / Landmark</h3>
+                    <label>Temple / Landmark Name</label><input id="new-temple-name" placeholder="Enter name">
+                    <label>Description</label><textarea id="new-temple-description" placeholder="Enter short description"></textarea>
+                    <label>Image URL</label><input id="new-temple-image" placeholder="Paste image URL (https://...)">
+                    <button type="button" class="admin-small-btn" onclick="addTemple()">Save Temple</button>
+                    <button type="button" class="admin-small-btn" style="background:#687780" onclick="document.getElementById('add-temple-form').style.display='none'">Cancel</button>
+                </div>
+                <h3 class="admin-section-heading">Manage Temples & Landmarks</h3>
+                <div id="admin-temple-list" class="admin-grid"></div>
+                <h3 class="admin-section-heading">Visitor Reviews & Admin Replies</h3>
+                <p class="review-meta">Read each visitor review and write an official response. Published replies will also appear below the review on the public Feedback section.</p>
+                <div class="admin-actions"><button type="button" onclick="clearAllReviews()" class="delete-btn">Clear All Reviews</button></div>
+                <div id="admin-review-list" class="review-list"></div>
             </div>
         </div>
     </section>
@@ -1309,14 +1397,239 @@ function viewMore(id) {
     }
 }
 
+const ADMIN_PASSWORD = "heritage@123";
+const TEMPLE_STORAGE_KEY = "coastalHeritageTemples_v2";
+const REVIEW_STORAGE_KEY = "coastalHeritageReviews_v2";
+
+function readStored(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+    catch (e) { return fallback; }
+}
+function saveStored(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch (e) { console.warn("Browser storage is unavailable.", e); }
+}
+
 function handleFeedbackSubmit(event) {
     event.preventDefault();
+    const name = document.getElementById("fb-name").value.trim();
+    const email = document.getElementById("fb-email").value.trim();
+    const place = document.getElementById("fb-temple").selectedOptions[0].textContent;
+    const message = document.getElementById("fb-message").value.trim();
+    const ratingInput = document.querySelector('input[name="fb-rating"]:checked');
+    if (!ratingInput) { alert("Please select a star rating."); return; }
+    const reviews = readStored(REVIEW_STORAGE_KEY, []);
+    reviews.unshift({id:Date.now(), name, email, place, message, rating:Number(ratingInput.value), date:new Date().toLocaleDateString()});
+    saveStored(REVIEW_STORAGE_KEY, reviews);
     document.getElementById("heritage-feedback-form").reset();
-    var successMsg = document.getElementById("feedback-success");
-    successMsg.style.display = "block";
-    setTimeout(function() {
-        successMsg.style.display = "none";
-    }, 5000);
+    document.getElementById("feedback-success").style.display = "block";
+    renderReviews();
+    setTimeout(function() { document.getElementById("feedback-success").style.display = "none"; }, 5000);
+}
+
+function renderReviews() {
+    const reviews = readStored(REVIEW_STORAGE_KEY, []);
+    const publicList = document.getElementById("public-review-list");
+    const adminList = document.getElementById("admin-review-list");
+    const empty = '<p class="intro">No reviews have been submitted yet. Be the first to share your experience!</p>';
+    const replyMarkup = r => r.reply ? `<div class="admin-reply"><strong>✦ Response from Heritage Portal Team</strong><span>${escapeHTML(r.reply)}</span></div>` : '';
+    if (publicList) publicList.innerHTML = reviews.length ? reviews.map(r =>
+        `<article class="review-card"><div class="review-stars">${"★".repeat(Number(r.rating)||0)}${"☆".repeat(5-(Number(r.rating)||0))}</div><strong>${escapeHTML(r.name)}</strong> <span class="review-meta">· ${escapeHTML(r.date)} · ${escapeHTML(r.place)}</span><p>${escapeHTML(r.message)}</p>${replyMarkup(r)}</article>`
+    ).join("") : empty;
+    if (adminList) adminList.innerHTML = reviews.length ? reviews.map(r =>
+        `<article class="review-card"><div class="review-stars">${"★".repeat(Number(r.rating)||0)}${"☆".repeat(5-(Number(r.rating)||0))}</div><strong>${escapeHTML(r.name)}</strong> <span class="review-meta">· ${escapeHTML(r.date)} · ${escapeHTML(r.place)}</span><p>${escapeHTML(r.message)}</p><p class="review-meta">Contact: ${escapeHTML(r.email)}</p>${r.reply ? `<div class="admin-reply"><strong>Published reply</strong>${escapeHTML(r.reply)}</div>` : ''}<div class="reply-editor"><label for="reply-${Number(r.id)}"><strong>✍ Reply to this review</strong></label><textarea id="reply-${Number(r.id)}" placeholder="Write a helpful and respectful response...">${escapeHTML(r.reply || '')}</textarea><button type="button" class="admin-small-btn" onclick="saveReviewReply(${Number(r.id)})">${r.reply ? 'Update Reply' : 'Publish Reply'}</button><button type="button" class="admin-small-btn" style="background:#687780" onclick="clearReviewReply(${Number(r.id)})">Remove Reply</button></div><button class="admin-small-btn" style="background:#a33c36;margin-top:10px" onclick="deleteReview(${Number(r.id)})">Delete review</button></article>`
+    ).join("") : empty;
+    const count = document.getElementById('admin-review-count');
+    const average = document.getElementById('admin-average-rating');
+    const replied = document.getElementById('admin-reply-count');
+    if (count) count.textContent = reviews.length;
+    if (average) average.textContent = reviews.length ? (reviews.reduce((sum,r)=>sum+(Number(r.rating)||0),0)/reviews.length).toFixed(1)+' ★' : '—';
+    if (replied) replied.textContent = reviews.filter(r => String(r.reply||'').trim()).length;
+}
+function saveReviewReply(id) {
+    const field = document.getElementById('reply-' + id);
+    const reply = field ? field.value.trim() : '';
+    if (!reply) { alert('Please write a reply before publishing.'); return; }
+    const reviews = readStored(REVIEW_STORAGE_KEY, []);
+    const review = reviews.find(r => Number(r.id) === Number(id));
+    if (!review) return;
+    review.reply = reply;
+    review.replyDate = new Date().toLocaleDateString();
+    saveStored(REVIEW_STORAGE_KEY, reviews);
+    renderReviews();
+    setAdminStatus('Your reply has been published and is visible in Visitor Reviews.');
+}
+function clearReviewReply(id) {
+    const reviews = readStored(REVIEW_STORAGE_KEY, []);
+    const review = reviews.find(r => Number(r.id) === Number(id));
+    if (!review) return;
+    delete review.reply; delete review.replyDate;
+    saveStored(REVIEW_STORAGE_KEY, reviews);
+    renderReviews();
+    setAdminStatus('Reply removed.');
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function deleteReview(id) {
+    saveStored(REVIEW_STORAGE_KEY, readStored(REVIEW_STORAGE_KEY, []).filter(r => Number(r.id) !== Number(id)));
+    renderReviews();
+}
+function clearAllReviews() {
+    if (confirm("Delete all visitor reviews from this browser?")) {
+        saveStored(REVIEW_STORAGE_KEY, []);
+        renderReviews();
+    }
+}
+
+function searchTemples() {
+    const query = (document.getElementById("temple-search")?.value || "").trim().toLowerCase();
+    const cards = document.querySelectorAll("#temple-cards .card");
+    let visible = 0;
+    cards.forEach(card => {
+        const match = card.textContent.toLowerCase().includes(query);
+        card.style.display = match ? "" : "none";
+        if (match) visible++;
+    });
+    const empty = document.getElementById("search-empty");
+    if (empty) empty.style.display = visible ? "none" : "block";
+}
+function openAdminDashboard(event) {
+    if (event) event.preventDefault();
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("main-site").style.display = "block";
+    document.getElementById("admin").scrollIntoView({behavior:"smooth", block:"start"});
+    history.replaceState(null, "", "#admin");
+}
+function adminLogin() {
+    const password = document.getElementById("admin-password").value;
+    if (password !== ADMIN_PASSWORD) {
+        document.getElementById("admin-login-error").style.display = "block";
+        return;
+    }
+    document.getElementById("admin-login-error").style.display = "none";
+    document.getElementById("admin-login").style.display = "none";
+    document.getElementById("admin-tools").style.display = "block";
+    renderAdminTemples();
+    renderReviews();
+}
+function adminLogout() {
+    document.getElementById("admin-tools").style.display = "none";
+    document.getElementById("admin-login").style.display = "block";
+    document.getElementById("admin-password").value = "";
+}
+function showAddTempleForm() {
+    document.getElementById("add-temple-form").style.display = "block";
+    document.getElementById("new-temple-name").focus();
+}
+function getTempleCards() {
+    return Array.from(document.querySelectorAll("#temple-cards .card"));
+}
+function renderAdminTemples() {
+    const list = document.getElementById("admin-temple-list");
+    if (!list) return;
+    list.innerHTML = "";
+    getTempleCards().forEach((card, index) => {
+        const title = card.querySelector("h3")?.textContent || "";
+        const desc = card.querySelector("p")?.textContent.trim() || "";
+        const img = card.querySelector("img")?.getAttribute("src") || "";
+        const item = document.createElement("div");
+        item.className = "admin-item";
+        item.innerHTML = `<strong>Temple / Landmark ${index+1}</strong>
+            <label>Name</label><input class="edit-name" value="${escapeHTML(title)}">
+            <label>Description</label><textarea class="edit-description">${escapeHTML(desc)}</textarea>
+            <label>Image URL</label><input class="edit-image" value="${escapeHTML(img)}">
+            <div class="admin-actions"><button type="button" class="save-edit">Save Changes</button><button type="button" class="delete-btn delete-temple">Delete</button></div>`;
+        item.querySelector(".save-edit").addEventListener("click", () => {
+            const newName = item.querySelector(".edit-name").value.trim();
+            const newDesc = item.querySelector(".edit-description").value.trim();
+            const newImg = item.querySelector(".edit-image").value.trim();
+            if (!newName || !newDesc) { alert("Please enter a name and description."); return; }
+            card.querySelector("h3").textContent = newName;
+            card.querySelector("p").textContent = newDesc;
+            if (newImg) card.querySelector("img").src = newImg;
+            persistTempleChanges();
+            renderAdminTemples();
+            setAdminStatus("Temple details updated.");
+        });
+        item.querySelector(".delete-temple").addEventListener("click", () => {
+            if (confirm("Delete this temple / landmark card?")) {
+                card.remove();
+                persistTempleChanges();
+                renderAdminTemples();
+                searchTemples();
+                setAdminStatus("Temple / landmark deleted.");
+            }
+        });
+        list.appendChild(item);
+    });
+}
+function persistTempleChanges() {
+    const data = getTempleCards().map(card => ({
+        title:card.querySelector("h3")?.textContent || "",
+        description:card.querySelector("p")?.textContent.trim() || "",
+        image:card.querySelector("img")?.getAttribute("src") || "",
+        alt:card.querySelector("img")?.alt || ""
+    }));
+    saveStored(TEMPLE_STORAGE_KEY, data);
+}
+function restoreTempleChanges() {
+    const saved = readStored(TEMPLE_STORAGE_KEY, null);
+    if (!Array.isArray(saved)) return;
+    const container = document.getElementById("temple-cards");
+    if (!container) return;
+    container.innerHTML = "";
+    saved.forEach((t, i) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<img src="${escapeHTML(t.image)}" alt="${escapeHTML(t.alt || t.title)}"><h3></h3><p></p><button type="button" class="action-btn">Explore Details</button>`;
+        card.querySelector("h3").textContent = t.title;
+        card.querySelector("p").textContent = t.description;
+        card.querySelector("button").addEventListener("click", () => alert("Detailed information for this updated/new entry can be added by the administrator."));
+        container.appendChild(card);
+    });
+}
+function addTemple() {
+    const name = document.getElementById("new-temple-name").value.trim();
+    const description = document.getElementById("new-temple-description").value.trim();
+    const image = document.getElementById("new-temple-image").value.trim();
+    if (!name || !description) { alert("Please enter the temple name and description."); return; }
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<img alt=""><h3></h3><p></p><button type="button" class="action-btn">Explore Details</button>`;
+    card.querySelector("img").src = image || makeImageFallback();
+    card.querySelector("img").alt = name;
+    card.querySelector("h3").textContent = name;
+    card.querySelector("p").textContent = description;
+    card.querySelector("button").addEventListener("click", () => alert("Detailed information for this new entry can be added by the administrator."));
+    document.getElementById("temple-cards").appendChild(card);
+    persistTempleChanges();
+    document.getElementById("new-temple-name").value = "";
+    document.getElementById("new-temple-description").value = "";
+    document.getElementById("new-temple-image").value = "";
+    document.getElementById("add-temple-form").style.display = "none";
+    renderAdminTemples();
+    setAdminStatus("New temple / landmark added.");
+}
+function setAdminStatus(message) {
+    const status = document.getElementById("admin-status");
+    if (status) status.textContent = message;
+}
+function makeImageFallback() {
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#dceaf0"/><text x="50%" y="50%" text-anchor="middle" font-size="28" fill="#31566a">Heritage image unavailable</text></svg>');
+}
+function installImageFallbacks() {
+    document.querySelectorAll("img").forEach(img => {
+        const applyFallback = function() {
+            if (this.dataset.fallbackApplied) return;
+            this.dataset.fallbackApplied = "1";
+            this.src = makeImageFallback();
+        };
+        img.addEventListener("error", applyFallback);
+        // Also catch images that failed before the listener was attached.
+        if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) applyFallback.call(img);
+    });
 }
 
 // Click an image in the culture gallery to show its compact description popup.
@@ -1330,6 +1643,30 @@ document.querySelectorAll('#culture .culture-image-card:not([aria-hidden="true"]
 document.querySelector('#culture .culture-popup-close').addEventListener('click', function() {
     document.getElementById('culture-description-popup').style.display = 'none';
 });
+
+document.addEventListener("DOMContentLoaded", function() {
+    const passwordInput = document.getElementById("admin-password");
+    const eye = document.getElementById("toggle-password");
+    if (eye && passwordInput) {
+        eye.addEventListener("click", function() {
+            const show = passwordInput.type === "password";
+            passwordInput.type = show ? "text" : "password";
+            eye.textContent = show ? "🙈" : "👁";
+            eye.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        });
+        passwordInput.addEventListener("keydown", e => { if (e.key === "Enter") adminLogin(); });
+    }
+    const search = document.getElementById("temple-search");
+    if (search) search.addEventListener("input", searchTemples);
+    restoreTempleChanges();
+    installImageFallbacks();
+    renderReviews();
+    if (location.hash === "#admin") {
+        document.getElementById("welcome").style.display = "none";
+        document.getElementById("main-site").style.display = "block";
+    }
+});
+
 </script>
 </body>
 </html>
